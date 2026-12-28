@@ -257,6 +257,8 @@ body.rotated{width:100dvh;height:100dvw;transform-origin:0 0;transform:translate
 #hud.showroom #subtitle,.wide #hud.showroom #subtitle{top:clamp(55px,12%,104px);bottom:auto;left:50%}
 #hud.showroom:has(#dollVoices:not([hidden])) #time{display:none}
 #subtitle #plate[data-voice=doll]{border-color:#f8d296;background:linear-gradient(95deg,#271f38eb,#110e24e6);color:#fff4df}
+#hud #subtitle #plate[data-voice=inner]{border-color:#c8acff;color:#ede3ff;font-weight:500;letter-spacing:.055em;background:linear-gradient(100deg,#211931e6,#1e182cce);text-shadow:0 1px 7px #100e19}
+#hud.linked #subtitle:has([data-voice=inner]){--beam:#d1bdff}
 #dollVoices{position:absolute;bottom:max(4.65%,env(safe-area-inset-bottom));left:max(3.65%,env(safe-area-inset-left));display:flex;flex-direction:column-reverse;align-items:flex-start;gap:9px;width:min(34%,398px);color:#fff5e6;--gold:#f4cf99;--edge:#edc59180;--bg:linear-gradient(115deg,#211c34f5,#080e22f5)}
 #voiceToggle,#voiceList{background:var(--bg);border:1px solid var(--edge);box-shadow:0 5px 24px #03081859;border-radius:8px}
 #voiceToggle{font-weight:600;font-size:15px;letter-spacing:.06em;height:46px;padding:0 15px;gap:10px}
@@ -863,14 +865,14 @@ body.rotated .panel input[type=range]{touch-action:none}
 #chipWings path{vector-effect:non-scaling-stroke;opacity:.54}
 #chipWings circle{fill:#ffd8ed;stroke:var(--trace);stroke-width:.38}
 #chipWings .spark{opacity:1;stroke:var(--pulse);stroke-dasharray:9 330;stroke-width:2}
-#circuit.installing{z-index:2}
-#circuit.installing:before{opacity:calc(1 - var(--settle));background:radial-gradient(ellipse at 50% 40%,transparent 19%,#1d062349 44%,#220f3494 66%,#150c24db 96%)}
-#circuit.installing:after{opacity:calc(var(--surge)*.4);background:radial-gradient(ellipse at 50% 26%,#fff1f8,transparent 52%,#efa2ffc7)}
-.installing #chipWings{inset:8% 0 19%;opacity:1}
-.installing #chipWings svg{width:calc(36% + var(--contact)*5%);stroke-width:1.6}
-.installing #chipWings .spark{stroke-dasharray:24 160;stroke-width:2.7}
+#circuit.linking{z-index:2}
+#circuit.linking:before{opacity:calc(1 - var(--settle));background:radial-gradient(ellipse at 50% 40%,transparent 19%,#1d062349 44%,#220f3494 66%,#150c24db 96%)}
+#circuit.linking:after{opacity:calc(var(--surge)*.4);background:radial-gradient(ellipse at 50% 26%,#fff1f8,transparent 52%,#efa2ffc7)}
+.linking #chipWings{inset:8% 0 19%;opacity:1}
+.linking #chipWings svg{width:calc(36% + var(--contact)*5%);stroke-width:1.6}
+.linking #chipWings .spark{stroke-dasharray:24 160;stroke-width:2.7}
 #chipPulse{display:none}
-.installing #chipPulse{display:block;opacity:calc(1 - var(--settle));position:absolute;top:37%;left:50%;width:46vmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #ffbee37d;box-shadow:0 0 3vmin #ff65b53b,inset 0 0 3vmin #ff65b52d;scale:calc(1.18 - var(--progress)*.32)}
+.linking #chipPulse{display:block;opacity:calc(1 - var(--settle));position:absolute;top:37%;left:50%;width:46vmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #ffbee37d;box-shadow:0 0 3vmin #ff65b53b,inset 0 0 3vmin #ff65b52d;scale:calc(1.18 - var(--progress)*.32)}
 #chipPulse:before,#chipPulse:after{content:"";position:absolute;border-radius:50%}
 #chipPulse:before{inset:-1.1vmin;background:repeating-conic-gradient(from 2deg,#ffaadfba 0 .32deg,transparent .32deg 5deg);mask:radial-gradient(closest-side,transparent 94%,black 95%);rotate:calc(var(--progress)*67deg)}
 #chipPulse:after{inset:3%;border:2px solid #b9f8ffbd;opacity:var(--surge);scale:calc(.38 + var(--contact)*2);box-shadow:0 0 1.5vmin #ff87d3,inset 0 0 3vmin #ff99cc}
@@ -883,16 +885,22 @@ body.rotated .panel input[type=range]{touch-action:none}
 #chipStage span{color:#ffadd3;letter-spacing:.25em;text-indent:.25em}
 #chipStage:after{content:"";width:64%;margin-top:.54em;height:2px;background:linear-gradient(90deg,#ff74be,#ffeff6) left / calc(100% * var(--progress)) 100% no-repeat,#ffb4e433;box-shadow:0 0 1em #ff8cc6}
 #hud.external #chipPulse{display:none}
-#hud:has(#circuit.installing) #subtitle{z-index:3}
+#hud:has(#circuit.linking) #subtitle{z-index:3}
 #chipSocket{display:none}
-#circuit.installing #chipSocket{
-  display:block;position:absolute;left:50%;top:37%;width:47vmin;aspect-ratio:1;translate:-50% -50%;
-  opacity:var(--showLink);scale:calc(1.11 - var(--contact)*.11 + var(--spread)*.12)
+#circuit.linking :is(#chipPulse,#chipSocket){left:var(--socket-x);top:var(--socket-y)}
+.socketBase>rect{opacity:calc(1 - var(--reveal))}
+.socketBase .die{filter:opacity(calc(1 - var(--reveal)))}
+#circuit.linking #chipSocket{
+  display:block;position:absolute;width:47vmin;aspect-ratio:1;translate:-50% -50%;
+  opacity:var(--showLink);scale:calc(.56 + var(--approach)*.55 - var(--contact)*.11 + var(--spread)*.12)
 }
 #chipSocket svg{display:block;width:100%;height:100%;fill:none;stroke:#ffd7ee;stroke-width:1.05;overflow:visible;filter:drop-shadow(0 0 .95vmin #fc49a771)}
 .socketRing{stroke-dasharray:15 1 1 1 1 6;rotate:calc(-89deg * var(--progress));stroke-width:1.6;stroke:#ffb0da}
 .socketBand{stroke-dasharray:.24 1.76;rotate:calc(65deg * var(--progress));stroke-width:3.2;stroke:#ffe3f4}
 .socketBase{rotate:45deg;stroke-width:.84}
+.sealStream{opacity:var(--mark);rotate:calc(-72deg + var(--approach)*72deg);stroke:#ffdfa5;color:#ffe9c4;filter:drop-shadow(0 0 2px #ffb377)}
+.sealTrail{stroke-dasharray:.27 1;stroke-dashoffset:calc(.27 - 1.27 * var(--trail));stroke-linecap:round;stroke-width:1.5}
+.sealStream use{stroke-width:1.1}
 .socketBase .bracket{translate:0 calc(-12px + 12px * var(--contact));stroke-width:1.52;stroke:#f6c499}
 .socketBase .ports>*{
   opacity:clamp(.18,calc(var(--contact)*6 - var(--pin)),1);stroke-width:1.54;
@@ -901,26 +909,26 @@ body.rotated .panel input[type=range]{touch-action:none}
 .socketBase .ports circle{fill:var(--pulse);stroke:#fff9cc;stroke-dashoffset:0}
 .socketBase .die{
   fill:#261336;stroke:#ffe3b3;stroke-width:1.5;opacity:var(--rise);
-  transform:translateY(calc(-34px + 34px * var(--rise))) rotate(calc(90deg - 90deg * var(--rise))) scale(calc(1.9 - .9 * var(--rise)))
+  transform:rotate(calc(-45deg + 45deg * var(--rise))) scale(calc(.42 + .58 * var(--rise)))
 }
 .socketBase .junction{fill:white;stroke:#fcdbf2;scale:calc(.63 + .67 * var(--contact) + .37 * var(--surge));filter:drop-shadow(0 0 4px #ffd7ee)}
-#circuit.installing #chipWings{
+#circuit.linking #chipWings{
   inset:calc(9% + 10% * var(--settle)) 0 calc(33% - 14% * var(--settle));opacity:1;mask:linear-gradient(90deg,black,black calc(13% + var(--showLink)*35%),transparent 50%,black calc(87% - var(--showLink)*35%),black)
 }
-#circuit.installing #chipWings svg{
+#circuit.linking #chipWings svg{
   width:calc(16% + var(--showLink)*27%);opacity:calc(.61 + .35 * var(--surge))
 }
-#circuit.installing #chipWings path:not(.spark){stroke-dasharray:170;stroke-dashoffset:calc(95px - var(--contact)*95px);stroke-width:1.1}
-#circuit.installing #chipWings .spark{
+#circuit.linking #chipWings path:not(.spark){stroke-dasharray:170;stroke-dashoffset:calc(95px - var(--contact)*95px);stroke-width:1.1}
+#circuit.linking #chipWings .spark{
   animation:none;stroke-dasharray:17 165;stroke-dashoffset:calc(16px - var(--contact)*138px + var(--spread)*127px);stroke-width:2.8
 }
-#circuit.installing #chipStage{
+#circuit.linking #chipStage{
   bottom:18%;padding:.57em 0;gap:.22em;font-size:clamp(11px,1.94vmin,17px);
   opacity:var(--showLink)
 }
 #chipStage strong{font-size:1.19em}
 #chipStage:after{margin-top:.24em}
-#circuit.installing #chipPulse:after{opacity:var(--surge);scale:calc(.36 + 3.15 * var(--spread))}
+#circuit.linking #chipPulse:after{opacity:var(--surge);scale:calc(.36 + 3.15 * var(--spread))}
 @media(orientation:portrait){
   body:not(.rotated) #chipPulse{top:39%;width:67vmin}
   body:not(.rotated) #chipWings{inset:11% 0 36%}
@@ -929,7 +937,7 @@ body.rotated .panel input[type=range]{touch-action:none}
 }
 @media(prefers-reduced-motion:no-preference){
   #chipWings .spark{animation:chip-data 3.2s linear infinite}
-  .installing #chipWings .spark{animation:chip-join 1.6s linear infinite}
+  .linking #chipWings .spark{animation:chip-join 1.6s linear infinite}
   #chipWings .spark:nth-child(4n){animation-delay:-1.1s}
   #chipWings .spark:nth-child(6){animation-delay:-2.3s}
   #chipStage{animation:ui-lift .38s ease-out}
@@ -937,11 +945,12 @@ body.rotated .panel input[type=range]{touch-action:none}
   @keyframes chip-join{to{stroke-dashoffset:-184}}
 }
 @media(prefers-reduced-motion:reduce){
-  #chipPulse,#circuit.installing:after{display:none}
-  #circuit.installing #chipSocket{scale:1}
+  #chipPulse,#circuit.linking:after,.sealTrail{display:none}
+  .socketBase .die{transform:none}
+  #circuit.linking #chipSocket{scale:1}
   .socketRing,.socketBand{rotate:none}
-  #circuit.installing #chipWings svg{width:27%}
-  .installing #chipWings svg{width:28%}
+  #circuit.linking #chipWings svg{width:27%}
+  .linking #chipWings svg{width:28%}
 }
 
 #protocol{
@@ -1254,7 +1263,16 @@ body:has(#skipLine:not([hidden])) #hud.linked #thoughts>span:first-child{top:16%
   background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 .5em #ff84b5a6)
 }
 #pledge[data-stage=written] :is(#oathSeal,#oathText){color:var(--gold)}
-#pledge[data-stage=written] #oathSeal{filter:drop-shadow(0 0 .56em #ffbe679e)}
+#quiz.oath:has(#pledge[data-stage=written]){opacity:calc(1 - var(--dissolve,0))}
+#pledge[data-stage=written] #oathSeal{filter:drop-shadow(0 0 .56em #ffbe679e);background:none}
+#pledge[data-stage=written] #oathSeal svg{
+  translate:0 calc(var(--dock,0px)*var(--lift));scale:calc(1 - var(--lift)*.24);opacity:calc(1 - var(--unfold))
+}
+#pledge[data-stage=written] #oathSeal:before,#pledge[data-stage=written] #oathSeal:after{
+  opacity:calc(1 - var(--unfold));scale:calc(1 - var(--lift)) 1
+}
+#pledge[data-stage=written] #oathWave{scale:calc(1 - .92*var(--lift)) 1;opacity:calc(1 - var(--unfold))}
+#pledge[data-stage=written] #oaths i{opacity:calc(1 - var(--vow))}
 #oathWave{width:min(16em,66%);height:1.66em;display:flex;gap:.12em;justify-content:center;
   mask-image:linear-gradient(90deg,transparent,black 18% 82%,transparent);color:var(--ice)}
 #oathWave i{flex:1;border-radius:1em;background:currentColor;box-shadow:0 0 .45em #ffd7ef33}
@@ -1296,7 +1314,7 @@ body:has(#skipLine:not([hidden])) #hud.linked #thoughts>span:first-child{top:16%
   #oathSeal circle:nth-child(3){animation:vow-track 25s linear infinite reverse}
   #pledge[data-stage=lead] #oathText{animation:vow-in .66s ease-out both}
   #pledge[data-stage=written] #oathSeal{animation:vow-seal .94s both}
-  #pledge[data-stage=written] #oaths i{animation:vow-gather .85s .34s both}
+  #pledge[data-stage=written] #oaths i{translate:calc(var(--slide,0em)*var(--vow)) calc(-4em*var(--vow));scale:calc(1 - .63*var(--vow))}
   #pledge[data-stage=written] #oaths i:first-child{--slide:2.51em}
   #pledge[data-stage=written] #oaths i:last-child{--slide:-2.51em}
   #pledge[data-stage=written] #oaths:before{transition:opacity .38s;opacity:0}
@@ -1305,7 +1323,7 @@ body:has(#skipLine:not([hidden])) #hud.linked #thoughts>span:first-child{top:16%
 @keyframes vow-track{to{transform:rotate(1turn)}}
 @keyframes vow-in{from{opacity:0;transform:translateY(.36em);letter-spacing:.14em}}
 @keyframes vow-seal{40%{scale:.78}68%{scale:1.19;filter:drop-shadow(0 0 .93em #fff0c8)}}
-@keyframes vow-gather{to{translate:var(--slide,0) -4.14em;scale:.15;opacity:0}}
+
 #loading{display:none;z-index:30;isolation:isolate;overflow:hidden;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 43%,#42285f73,transparent 47%),
   radial-gradient(ellipse at 67% 127%,#312652 0%,transparent 45%),
@@ -1418,7 +1436,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
   body:not(.rotated) #tools .game-update{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap}
 }
 </style>
-<meta name="doll-line-version" content="e1e37c54d993dd69c753">
+<meta name="doll-line-version" content="2451dc02e98948f0487f">
 </head>
 <body data-mode="loading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1749,7 +1767,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
     </section>
   </div>
 </aside>
-<script id="packs" type="application/json">[[{"name":"data/540d187e9aca5f017b23.bin","size":3145728,"hash":"540d187e9aca5f017b236238518751c114fe82ffc9e1668e0925240e455d3c48"},{"name":"data/496fd1e706a3bf616b90.bin","size":3145728,"hash":"496fd1e706a3bf616b9005fba3e484999f895b49a16c16f618d1316b7a661c5c"},{"name":"data/3d51524e204cbe4344ed.bin","size":3145728,"hash":"3d51524e204cbe4344ed0e7f3dcf8bda973309b029416b8fd5cc6f257710c5b1"},{"name":"data/1ae81c52b3b2739d6049.bin","size":1020305,"hash":"1ae81c52b3b2739d6049266d82b87241ce8836a7c1902423db4be15e0a2ecb3c"}],[{"name":"data/89b57cc7e7363470dfbe.bin","size":3119587,"hash":"89b57cc7e7363470dfbe422e81751fd71272b1a6b707b5930d2562ef8a24a0f9"}],[{"name":"data/9c78dc8f71261f31323a.bin","size":522739,"hash":"9c78dc8f71261f31323afaf79adb55d33a99849edb662010023d95a4de75a949"}],[{"name":"data/992c1d0ceaff7cf42e7b.bin","size":440229,"hash":"992c1d0ceaff7cf42e7b934f44b8492af09be5df2ee26dbd67b3bee5d28163e1"}],[{"name":"data/b38fcf969274a7731dc7.bin","size":609787,"hash":"b38fcf969274a7731dc7166c844ceb0b38a01927d3e6cd3b33bef366f6e953a3"}],[{"name":"data/9eebcad7de0b33b23dff.bin","size":607364,"hash":"9eebcad7de0b33b23dffc992c58a9032c1900ef85d24227146752c7d1b69d8c4"}],[{"name":"data/79e4281430bdf5d68efa.bin","size":438379,"hash":"79e4281430bdf5d68efad17cbf32e1845aef3efbc8170a852314ce0f3783d1f8"}],[{"name":"data/9a05c4b990defebe437c.bin","size":410693,"hash":"9a05c4b990defebe437c0c63f8a8db5959e51ea84beecef35d58714a45787f96"}],[{"name":"data/e29fa80b306a91762bb4.bin","size":689005,"hash":"e29fa80b306a91762bb42fca093f69ce211db9cf72fe2422cbcb449640fa8f57"}],[{"name":"data/a066b79521c4e78e404c.bin","size":414418,"hash":"a066b79521c4e78e404c64da588468c2318a08b0217a4a42bf891dd41abfd342"}],[{"name":"data/80746a75a3dd82d6a1f2.bin","size":503811,"hash":"80746a75a3dd82d6a1f2a727fa05f9b7fb24f6ad48f164a4606c54c95fb96fc6"}],[{"name":"data/1abd84a0ac01f1fed2b0.bin","size":393655,"hash":"1abd84a0ac01f1fed2b058cb46d35be9b2348b677a95115ccc6ef2cb29530bfd"}],[{"name":"data/5967bbd95c92fb99e513.bin","size":476563,"hash":"5967bbd95c92fb99e51327ddb8dde910967fbb0b41bd4a5e643da5a66c59c9eb"}],[{"name":"data/5053544eb2a2c4faf246.bin","size":355204,"hash":"5053544eb2a2c4faf246930ea31e55fdfc04f4cfef637e8cf100c724392e2965"}],[{"name":"data/53343f1cac4cb26772c8.bin","size":350329,"hash":"53343f1cac4cb26772c8cf4d74db477c4931209660612b189faa8983946a088e"}],[{"name":"data/33bbf0d50e55d684e3b3.bin","size":510850,"hash":"33bbf0d50e55d684e3b36f62449cb4f3639aa6cae006e876418545166c99c59c"}],[{"name":"data/28e91d32964b0bf4b43e.bin","size":577159,"hash":"28e91d32964b0bf4b43ed50ff7a62dfd654ddbfb3332a6161701e1825a1fced9"}],[{"name":"data/b8f64a91e2c038941be1.bin","size":618930,"hash":"b8f64a91e2c038941be12d6e4f433611df2bf0cce68d4993b0629afc7312a25f"}],[{"name":"data/cf65401dd704f4cb5f1f.bin","size":447257,"hash":"cf65401dd704f4cb5f1f2a363bb24592ffc9d9ffc4abd571c91c1b0674665623"}],[{"name":"data/14fe3bc6b7a84a51754c.bin","size":251851,"hash":"14fe3bc6b7a84a51754c370f69e2fb4c6e8f3322322999b8db9ed7c0840ebea5"}],[{"name":"data/1482052bb6bd2206d3ca.bin","size":126005,"hash":"1482052bb6bd2206d3ca817c2aefa3e31405c8da8fb47fbcc115d14974721c45"}],[{"name":"data/c277bbaae18e22cd29da.bin","size":468501,"hash":"c277bbaae18e22cd29da7aeaf2fe89b5ae589de45b25a3c4fe36c820d014cdb5"}],[{"name":"data/19485b806f6e45f9f2e7.bin","size":387231,"hash":"19485b806f6e45f9f2e7422880811eb3d660d9eb709aef75e2945c0c1cac5abc"}],[{"name":"data/be425186709d7db0d70b.bin","size":2214895,"hash":"be425186709d7db0d70bd52454bf0f9d2f80b47933ca2f47be45496ec1e70957"}],[{"name":"data/e1e99ca168704b61871c.bin","size":34198,"hash":"e1e99ca168704b61871c9f8de7b6208d648b67bd94a3593108f4cf056312e9b0"}]]</script>
-<script>(()=>{function v(e){let t={};for(let r of e)r.voices?(t.voices??={},Object.assign(t.voices,r.voices)):Object.assign(t,r);let{headers:n,voiceInfo:o,script:a,actions:i}=t.metadata;delete t.metadata;for(let[r,{skip:s,head:d}]of Object.entries(n))t[r]=btoa(atob(d)+atob(t[r]).slice(s));return t.script=a,t.actions=i,t.voices=Object.fromEntries(Object.entries(o).map(([r,{mime:s,...d}])=>[r,{mime:s,data:t.voices[r].data,...d}])),t}var I=document.getElementById("loading"),E=document.getElementById("loadText"),k=document.getElementById("progress"),R=document.getElementById("loadPercent");function m(e,t){let n=Math.floor(Math.max(0,Math.min(e,100)));k.getAttribute("aria-valuenow")!==String(n)&&(I.style.setProperty("--loaded",n),R.textContent=n+"%",k.setAttribute("aria-valuenow",n)),E.textContent!==t&&(E.textContent=t)}var w=JSON.parse(document.getElementById("packs").textContent),l=w.flat(),x=l.reduce((e,t)=>e+t.size,0),u=document.getElementById("loadText"),b=document.getElementById("retry"),h=document.querySelector('meta[name="doll-line-version"]').content,y=new URL(".",location.href),S=document.querySelectorAll(".game-update"),g=new URL(location.href),T=g.searchParams.get("dl-version");T&&(g.searchParams.delete("dl-version"),history.replaceState(history.state,"",g));async function A(){let e=new AbortController,t=setTimeout(()=>e.abort(),3e3);try{let n=await fetch("version.json?check="+Date.now(),{cache:"no-store",signal:e.signal});if(!n.ok)return;let{version:o}=await n.json();if(/^[a-f0-9]{20}$/.test(o))return o}catch{}finally{clearTimeout(t)}}function L(e){let t=new URL(location.href);t.searchParams.set("dl-version",e),location.replace(t)}function B(){let e=!1,t=Date.now();for(let o of S)o.addEventListener("keydown",a=>{a.key==="Enter"&&a.stopPropagation()});async function n(){if(document.hidden||e||Date.now()-t<15e3)return;e=!0,t=Date.now();let o=await A();if(e=!1,!!o)for(let a of S)a.hidden=o===h,a.onclick=()=>L(o)}document.addEventListener("visibilitychange",n),window.addEventListener("pageshow",n),window.addEventListener("online",n),new MutationObserver(()=>{document.body.dataset.mode!=="playing"&&n()}).observe(document.body,{attributes:!0,attributeFilter:["data-mode"]}),setInterval(n,300*1e3)}var c,f=!1,_=e=>(e/1e6).toFixed(1)+" MB";function P(){let e=l.reduce((o,a)=>o+(a.loaded||0),0),t=l.reduce((o,a)=>o+(a.reused?a.size:0),0),n=e===x?"\u6B63\u5728\u6821\u9A8C\u8D44\u6E90":"\u6B63\u5728\u8F7D\u5165\u8D44\u6E90";m(74*e/x,n+(t?" \xB7 \u5DF2\u590D\u7528 "+_(t):""))}async function j(e,t){if(t.byteLength!==e.size)return!1;if(!window.crypto?.subtle)return!0;let n=new Uint8Array(await crypto.subtle.digest("SHA-256",t));return e.hash===Array.from(n,o=>o.toString(16).padStart(2,"0")).join("")}async function U(){try{if(!window.crypto?.subtle)return;c=await caches.open("doll-line-packs-v1:"+y.pathname),await Promise.all(l.map(async e=>{if(!(e.buffer||e.reload))try{let t=await c.match(e.name);if(!t)return;let n=new Uint8Array(await t.arrayBuffer());await j(e,n)?(e.buffer=n,e.loaded=e.size,e.reused=!0):(e.reload=!0,await c.delete(e.name))}catch{f=!0}}))}catch{f=!0}}async function D(){if(!c||f)return;let e=new Set(l.map(t=>new URL(t.name,y).href));for(let t of await c.keys())t.url.startsWith(y.href+"data/")&&!e.has(t.url)&&await c.delete(t)}async function M(e){for(let t=0;t<3;t++){let n=new AbortController,o,a=()=>{clearTimeout(o),o=setTimeout(()=>n.abort(),45e3)};try{a();let i=await fetch(e.name,{signal:n.signal,cache:t||e.reload?"reload":"force-cache"});if(!i.ok)throw Error("HTTP "+i.status);let r=i.body.getReader(),s=new Uint8Array(e.size);for(e.loaded=0;;){let{done:d,value:p}=await r.read();if(d)break;a(),s.set(p,e.loaded),e.loaded+=p.length,P()}if(clearTimeout(o),e.loaded!==e.size||!await j(e,s))throw Error("Invalid asset "+e.name);if(e.buffer=s,c)try{await c.put(e.name,new Response(s))}catch{f=!0}return}catch(i){if(n.abort(),e.loaded=0,e.reload=!0,t===2)throw i;await new Promise(r=>setTimeout(r,500*(t+1)))}finally{clearTimeout(o)}}}async function O(){let e=l.filter(i=>!i.buffer);async function t(){for(;e.length;)await M(e.shift())}let o=(await Promise.allSettled(Array.from({length:4},t))).find(i=>i.status==="rejected");if(o)throw o.reason;let a=[];for(let i of w)try{let r=new Blob(i.map(s=>s.buffer)).stream().pipeThrough(new DecompressionStream("gzip"));a.push(await new Response(r).json()),m(74+7*a.length/w.length,"\u6B63\u5728\u89E3\u5305\u8D44\u6E90")}catch(r){for(let s of i)delete s.buffer,s.reload=!0,s.reused=!1,s.loaded=0;throw r}return v(a)}function z(){if(!window.launchDollLine)return new Promise((e,t)=>{let n=document.createElement("script");n.src="data/04750a6441449650dabd.js",n.integrity="sha256-BHUKZEFEllDavXaPXjHK7VyWq3LquV9bG5rucLxzUB0=",n.onload=e,n.onerror=()=>t(Error("Could not load game script")),document.head.append(n)})}async function q(){if(b.hidden=!0,!("DecompressionStream"in window)){u.textContent="\u8BF7\u4F7F\u7528\u8F83\u65B0\u7248\u672C\u7684 Chrome\u3001Edge \u6216 Safari \u6253\u5F00\u6E38\u620F";return}u.textContent="\u6B63\u5728\u68C0\u67E5\u672C\u5730\u8D44\u6E90";let[e]=await Promise.all([A(),U()]);if(e&&e!==h&&!T){u.textContent="\u6B63\u5728\u6253\u5F00\u65B0\u7248\u672C",L(e);return}P();let[t,n]=await Promise.allSettled([z(),O()]);if(t.status==="rejected")throw t.reason;if(n.status==="rejected")throw n.reason;window.ASSETS=n.value;for(let o of l)delete o.buffer;window.launchDollLine(),B(),e===h&&D().catch(()=>{})}function C(){q().catch(e=>{u.textContent="\u90E8\u5206\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u91CD\u8BD5\u65F6\u53EA\u8865\u8F7D\u7F3A\u5931\u7684\u8D44\u6E90",b.hidden=!1,console.error(e)})}b.onclick=C;C();})();
+<script id="packs" type="application/json">[[{"name":"data/540d187e9aca5f017b23.bin","size":3145728,"hash":"540d187e9aca5f017b236238518751c114fe82ffc9e1668e0925240e455d3c48"},{"name":"data/496fd1e706a3bf616b90.bin","size":3145728,"hash":"496fd1e706a3bf616b9005fba3e484999f895b49a16c16f618d1316b7a661c5c"},{"name":"data/3d51524e204cbe4344ed.bin","size":3145728,"hash":"3d51524e204cbe4344ed0e7f3dcf8bda973309b029416b8fd5cc6f257710c5b1"},{"name":"data/1ae81c52b3b2739d6049.bin","size":1020305,"hash":"1ae81c52b3b2739d6049266d82b87241ce8836a7c1902423db4be15e0a2ecb3c"}],[{"name":"data/89b57cc7e7363470dfbe.bin","size":3119587,"hash":"89b57cc7e7363470dfbe422e81751fd71272b1a6b707b5930d2562ef8a24a0f9"}],[{"name":"data/6a75893ef2ae29c0c3a2.bin","size":667275,"hash":"6a75893ef2ae29c0c3a2e3f4cece655f2df1b497edf5ba5d6249c1368ca67f23"}],[{"name":"data/59d364260c23c61cb662.bin","size":452608,"hash":"59d364260c23c61cb66243e341d18c0adb48789f0afe2399e4b19cc1ce1f1be2"}],[{"name":"data/c3c1511af18ef393bd69.bin","size":721369,"hash":"c3c1511af18ef393bd69a13bf6eb7073f84f9be60894e0fd71036c339f8d89a8"}],[{"name":"data/7291587564b257b7c793.bin","size":764557,"hash":"7291587564b257b7c793cd80c075e397c3b395a8e687e67c7e12733b65aa71b1"}],[{"name":"data/393aed459ccdbb3e782c.bin","size":502715,"hash":"393aed459ccdbb3e782cb4235d7776f080586093cc65145ed41487ce9e5cffae"}],[{"name":"data/17ef7ba3de9271ab24d4.bin","size":403465,"hash":"17ef7ba3de9271ab24d44ca9ae4ec1c470352750fac155f066db03f8f0a8a345"}],[{"name":"data/d1fd0f2941f2bbc2bc2e.bin","size":840823,"hash":"d1fd0f2941f2bbc2bc2e84431816d5545c8a06b176d69917a7300959343c5ba4"}],[{"name":"data/13d4ae60f43e639eb06c.bin","size":706694,"hash":"13d4ae60f43e639eb06c161c8d493fe1513387080a6355c0cce72ae262a4070d"}],[{"name":"data/7204520185c2b44d7a9d.bin","size":677350,"hash":"7204520185c2b44d7a9d56df5d93d67e08edd881172e6cf6902f9166fbe00149"}],[{"name":"data/3ad457574a56b73553f8.bin","size":477162,"hash":"3ad457574a56b73553f8e7e9d2ec382e037c785630a7ad3ce0e028fc98c2e56e"}],[{"name":"data/c3a3e53a41be5ac3e668.bin","size":682553,"hash":"c3a3e53a41be5ac3e668f974e52d3214ff165ed6081b12561ab2d165f65ccbd1"}],[{"name":"data/85740bc468fc68f85545.bin","size":562329,"hash":"85740bc468fc68f855459178237aec02f8745a2b4ca5fce62a57372ec399a087"}],[{"name":"data/c9135351fe47e634ff03.bin","size":396571,"hash":"c9135351fe47e634ff03b613e5884208a4411f38dc2e8cf0aee3b5c6d435a6dc"}],[{"name":"data/3e6a605b80366ef7bfb1.bin","size":540207,"hash":"3e6a605b80366ef7bfb1ff6cc27bc71ced2c985772787ad1ffdeb6a40b641186"}],[{"name":"data/53bda1a17a550582cd87.bin","size":596982,"hash":"53bda1a17a550582cd879478350973a98ff8f66729b90b43711cfa59855a5ead"}],[{"name":"data/8658db6f294758923e75.bin","size":813127,"hash":"8658db6f294758923e75ff1605d144531fdbe67766718865a98923af226480ed"}],[{"name":"data/cf65401dd704f4cb5f1f.bin","size":447257,"hash":"cf65401dd704f4cb5f1f2a363bb24592ffc9d9ffc4abd571c91c1b0674665623"}],[{"name":"data/14fe3bc6b7a84a51754c.bin","size":251851,"hash":"14fe3bc6b7a84a51754c370f69e2fb4c6e8f3322322999b8db9ed7c0840ebea5"}],[{"name":"data/1482052bb6bd2206d3ca.bin","size":126005,"hash":"1482052bb6bd2206d3ca817c2aefa3e31405c8da8fb47fbcc115d14974721c45"}],[{"name":"data/c277bbaae18e22cd29da.bin","size":468501,"hash":"c277bbaae18e22cd29da7aeaf2fe89b5ae589de45b25a3c4fe36c820d014cdb5"}],[{"name":"data/19485b806f6e45f9f2e7.bin","size":387231,"hash":"19485b806f6e45f9f2e7422880811eb3d660d9eb709aef75e2945c0c1cac5abc"}],[{"name":"data/be425186709d7db0d70b.bin","size":2214895,"hash":"be425186709d7db0d70bd52454bf0f9d2f80b47933ca2f47be45496ec1e70957"}],[{"name":"data/05fda863df102151bf8d.bin","size":36395,"hash":"05fda863df102151bf8d85f6f347dd75810b61911b4d7dd088d2ef93320e4020"}]]</script>
+<script>(()=>{function v(e){let t={};for(let r of e)r.voices?(t.voices??={},Object.assign(t.voices,r.voices)):Object.assign(t,r);let{headers:n,voiceInfo:o,script:a,actions:i}=t.metadata;delete t.metadata;for(let[r,{skip:s,head:d}]of Object.entries(n))t[r]=btoa(atob(d)+atob(t[r]).slice(s));return t.script=a,t.actions=i,t.voices=Object.fromEntries(Object.entries(o).map(([r,{mime:s,...d}])=>[r,{mime:s,data:t.voices[r].data,...d}])),t}var I=document.getElementById("loading"),E=document.getElementById("loadText"),k=document.getElementById("progress"),R=document.getElementById("loadPercent");function m(e,t){let n=Math.floor(Math.max(0,Math.min(e,100)));k.getAttribute("aria-valuenow")!==String(n)&&(I.style.setProperty("--loaded",n),R.textContent=n+"%",k.setAttribute("aria-valuenow",n)),E.textContent!==t&&(E.textContent=t)}var w=JSON.parse(document.getElementById("packs").textContent),l=w.flat(),x=l.reduce((e,t)=>e+t.size,0),u=document.getElementById("loadText"),b=document.getElementById("retry"),h=document.querySelector('meta[name="doll-line-version"]').content,y=new URL(".",location.href),S=document.querySelectorAll(".game-update"),g=new URL(location.href),T=g.searchParams.get("dl-version");T&&(g.searchParams.delete("dl-version"),history.replaceState(history.state,"",g));async function A(){let e=new AbortController,t=setTimeout(()=>e.abort(),3e3);try{let n=await fetch("version.json?check="+Date.now(),{cache:"no-store",signal:e.signal});if(!n.ok)return;let{version:o}=await n.json();if(/^[a-f0-9]{20}$/.test(o))return o}catch{}finally{clearTimeout(t)}}function L(e){let t=new URL(location.href);t.searchParams.set("dl-version",e),location.replace(t)}function B(){let e=!1,t=Date.now();for(let o of S)o.addEventListener("keydown",a=>{a.key==="Enter"&&a.stopPropagation()});async function n(){if(document.hidden||e||Date.now()-t<15e3)return;e=!0,t=Date.now();let o=await A();if(e=!1,!!o)for(let a of S)a.hidden=o===h,a.onclick=()=>L(o)}document.addEventListener("visibilitychange",n),window.addEventListener("pageshow",n),window.addEventListener("online",n),new MutationObserver(()=>{document.body.dataset.mode!=="playing"&&n()}).observe(document.body,{attributes:!0,attributeFilter:["data-mode"]}),setInterval(n,300*1e3)}var c,f=!1,_=e=>(e/1e6).toFixed(1)+" MB";function P(){let e=l.reduce((o,a)=>o+(a.loaded||0),0),t=l.reduce((o,a)=>o+(a.reused?a.size:0),0),n=e===x?"\u6B63\u5728\u6821\u9A8C\u8D44\u6E90":"\u6B63\u5728\u8F7D\u5165\u8D44\u6E90";m(74*e/x,n+(t?" \xB7 \u5DF2\u590D\u7528 "+_(t):""))}async function j(e,t){if(t.byteLength!==e.size)return!1;if(!window.crypto?.subtle)return!0;let n=new Uint8Array(await crypto.subtle.digest("SHA-256",t));return e.hash===Array.from(n,o=>o.toString(16).padStart(2,"0")).join("")}async function U(){try{if(!window.crypto?.subtle)return;c=await caches.open("doll-line-packs-v1:"+y.pathname),await Promise.all(l.map(async e=>{if(!(e.buffer||e.reload))try{let t=await c.match(e.name);if(!t)return;let n=new Uint8Array(await t.arrayBuffer());await j(e,n)?(e.buffer=n,e.loaded=e.size,e.reused=!0):(e.reload=!0,await c.delete(e.name))}catch{f=!0}}))}catch{f=!0}}async function D(){if(!c||f)return;let e=new Set(l.map(t=>new URL(t.name,y).href));for(let t of await c.keys())t.url.startsWith(y.href+"data/")&&!e.has(t.url)&&await c.delete(t)}async function M(e){for(let t=0;t<3;t++){let n=new AbortController,o,a=()=>{clearTimeout(o),o=setTimeout(()=>n.abort(),45e3)};try{a();let i=await fetch(e.name,{signal:n.signal,cache:t||e.reload?"reload":"force-cache"});if(!i.ok)throw Error("HTTP "+i.status);let r=i.body.getReader(),s=new Uint8Array(e.size);for(e.loaded=0;;){let{done:d,value:p}=await r.read();if(d)break;a(),s.set(p,e.loaded),e.loaded+=p.length,P()}if(clearTimeout(o),e.loaded!==e.size||!await j(e,s))throw Error("Invalid asset "+e.name);if(e.buffer=s,c)try{await c.put(e.name,new Response(s))}catch{f=!0}return}catch(i){if(n.abort(),e.loaded=0,e.reload=!0,t===2)throw i;await new Promise(r=>setTimeout(r,500*(t+1)))}finally{clearTimeout(o)}}}async function O(){let e=l.filter(i=>!i.buffer);async function t(){for(;e.length;)await M(e.shift())}let o=(await Promise.allSettled(Array.from({length:4},t))).find(i=>i.status==="rejected");if(o)throw o.reason;let a=[];for(let i of w)try{let r=new Blob(i.map(s=>s.buffer)).stream().pipeThrough(new DecompressionStream("gzip"));a.push(await new Response(r).json()),m(74+7*a.length/w.length,"\u6B63\u5728\u89E3\u5305\u8D44\u6E90")}catch(r){for(let s of i)delete s.buffer,s.reload=!0,s.reused=!1,s.loaded=0;throw r}return v(a)}function z(){if(!window.launchDollLine)return new Promise((e,t)=>{let n=document.createElement("script");n.src="data/6ac0287eeec8ef9fc647.js",n.integrity="sha256-asAofu7I75/GR9p2Nmb2dg3Ei9mJqMb9lNHx7VEU6U0=",n.onload=e,n.onerror=()=>t(Error("Could not load game script")),document.head.append(n)})}async function q(){if(b.hidden=!0,!("DecompressionStream"in window)){u.textContent="\u8BF7\u4F7F\u7528\u8F83\u65B0\u7248\u672C\u7684 Chrome\u3001Edge \u6216 Safari \u6253\u5F00\u6E38\u620F";return}u.textContent="\u6B63\u5728\u68C0\u67E5\u672C\u5730\u8D44\u6E90";let[e]=await Promise.all([A(),U()]);if(e&&e!==h&&!T){u.textContent="\u6B63\u5728\u6253\u5F00\u65B0\u7248\u672C",L(e);return}P();let[t,n]=await Promise.allSettled([z(),O()]);if(t.status==="rejected")throw t.reason;if(n.status==="rejected")throw n.reason;window.ASSETS=n.value;for(let o of l)delete o.buffer;window.launchDollLine(),B(),e===h&&D().catch(()=>{})}function C(){q().catch(e=>{u.textContent="\u90E8\u5206\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u91CD\u8BD5\u65F6\u53EA\u8865\u8F7D\u7F3A\u5931\u7684\u8D44\u6E90",b.hidden=!1,console.error(e)})}b.onclick=C;C();})();
 </script>
 </body></html>
