@@ -1,4 +1,6 @@
 data/*.bin binary
+data/*.js text eol=lf
+version.json text eol=lf
 *.html text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
