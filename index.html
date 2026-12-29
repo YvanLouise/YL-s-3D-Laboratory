@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#091221">
-<meta name="amethyst-source" content="3a3c4949f4e13308234c71bfc088f386287e9510c5e85deeb177f596b3121b11">
+<meta name="amethyst-source" content="993ffdf70e2c015c9eb5dce20114e075dd4326a1d0fa542376a2e8acfb37c8d2">
 <meta name="visor-source" content="cbfca77560166589c3bbb25fe95616df6d591c22ce70d84d19155c8387ff052e">
 <meta name="visor-game" content="87ce6252d0bc6877654be2ddc033fd92edf287714dc7331c92ae0034d286e485">
 <title>神秘人偶转化产线 · Dollify Beauty Lab</title>
@@ -308,8 +308,25 @@ body.rotated .panel input[type=range]{touch-action:none}
 }
 
 #tunnel{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#460c3e47 68%,#180c26b0 90%,#13091c)}
-#tunnel i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:82vmin;height:82vmin;border-radius:50%;border:.32vmin solid #fff1fb;box-shadow:0 0 .44vmin #fff3fb,0 0 1.38vmin .18vmin #ff328e,inset 0 0 1.1vmin .18vmin #ff319c,0 0 3.3vmin .78vmin #ff0089b8,inset 0 0 3.3vmin .64vmin #ff149d99}
-#tunnel i+i{border-width:.15vmin}
+#tunnel i{position:absolute;left:var(--source-x,50%);top:var(--source-y,49%);translate:-50% -50%;width:99vmin;aspect-ratio:10/9;will-change:transform,opacity}
+#answerGlass,#letterSparks,#echoThreads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tunnel svg{display:block;width:100%;height:100%;overflow:visible;stroke:url(#pulseTint);stroke-width:.63;filter:drop-shadow(0 0 .5vmin #ff217d) drop-shadow(0 0 1.65vmin #f9118e)}
+#tunnel use:first-child{stroke:#ff3e9c;stroke-width:2;opacity:.76;filter:blur(.54vmin)}
+#tunnel i+i svg{stroke-width:.39}
+#tunnel i+i use:first-child{stroke-width:1.36}
+#visorTest{--readout:#ffbee1;position:absolute;inset:0;pointer-events:none;color:var(--readout);font:600 clamp(12px,2.28vmin,22px)/1.35 system-ui,sans-serif;text-shadow:0 0 .52em #ff3d99,0 1px 4px #17071a}
+#visorTest[data-ready=true]{--readout:#abfff4}
+#visorTest .contact{position:absolute;inset:50% auto auto 6%;translate:0 -50%;display:grid;justify-items:center;gap:1vmin;font:700 .81em/1 monospace}
+#visorTest .right{left:auto;right:6%}
+#visorTest .contact span{width:1.48vmin;height:14vmin;background:linear-gradient(to top,currentColor var(--locked),#f4bdd94d var(--locked));mask-image:repeating-linear-gradient(to bottom,#000 0 7%,transparent 7% 10%);filter:drop-shadow(0 0 .6vmin currentColor)}
+#visorTest .contact[data-closed=true]{color:#acfff4;text-shadow:0 0 .72em #30fffd}
+#visorTest .scanBeam{position:absolute;inset:var(--sweep) 7% auto;height:1px;background:linear-gradient(90deg,transparent,#ff96cb 12%,#fff3fa 50%,#ff96cb 88%,transparent);box-shadow:0 0 1vmin #ff48ba;opacity:var(--beam)}
+#visorTest .scanBeam:after{content:"";position:absolute;bottom:1px;left:0;width:100%;height:7vmin;background:linear-gradient(transparent,#ff60be2e);mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+#visorTest .testLabel{position:absolute;top:20%;left:50%;translate:-50% -50%;display:flex;gap:1.6vmin;align-items:center;letter-spacing:.16em;white-space:nowrap;color:var(--readout);background:linear-gradient(90deg,transparent,#250e27cd 25% 75%,transparent);padding:.4em 3em}
+#visorTest small{font:600 .78em/1.3 monospace;letter-spacing:.1em;padding-right:1.5vmin;border-right:1px solid}
+#visorTest .testLabel:before,#visorTest .testLabel:after{content:"";width:6vmin;height:1px;background:linear-gradient(90deg,transparent,currentColor);box-shadow:0 0 .55em currentColor}
+#visorTest .testLabel:after{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){#tunnel i{will-change:auto}#visorTest .scanBeam{display:none}}
 #tools #lensDistance{color:#ffcee6;border-color:#ffafdb96;background:#321632bd}
 #tools #lensDistance[aria-expanded=true]{color:#fff;border-color:#ffb1d8;box-shadow:0 0 .85em #ff459649,inset 0 0 .65em #ff53995c}
 #tools #distancePanel{position:absolute;right:0;top:calc(100% + 9px);display:flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #ffb9dd8a;background:linear-gradient(120deg,#241228f5,#3a1b35f5);border-radius:28px;box-shadow:inset 0 0 16px #ff80ba14,0 .3em 1.4em #10071d73}
@@ -558,7 +575,10 @@ body.rotated .panel input[type=range]{touch-action:none}
   background:radial-gradient(circle at 100%,#161326 0 14%,var(--light) 15% 19%,#0b0d17 20% 34%,#3b465c 35% 40%,#09111f 41% 56%,var(--light) 57% 58%,#0e192a 59% 61%,transparent 62%),repeating-conic-gradient(from 0deg at 100%,#506076 0deg 2deg,#1f2b40 2deg 10deg);
   box-shadow:0 0 0 .45vmin #141626,0 0 4vmin #09101d}
 #transfer.airlock>i{position:absolute;inset:0;background:radial-gradient(ellipse,#dbf4ff80,#97ebff),linear-gradient(36deg,transparent 16%,#cffaff,transparent);opacity:var(--steam)}
-@media(prefers-reduced-motion:reduce){#visorSeal i{display:none}}
+@media(prefers-reduced-motion:reduce){
+  #visorSeal i{display:none}
+  #visorSeal{background:rgb(18 7 26 / var(--lid,0))}
+}
 #modal:has(#chapters:not([hidden])){backdrop-filter:blur(16px);background:#030717bb}
 #modal .panel:has(#chapters:not([hidden])){
   width:min(94%,1080px);max-height:94%;padding:0 clamp(17px,3.6vmin,42px) clamp(18px,4.2vmin,46px);
@@ -680,6 +700,9 @@ body.rotated .panel input[type=range]{touch-action:none}
 #quiz.test #branches{display:block;margin:auto;width:100%;height:2.42em;overflow:visible;stroke:#ffd5ee83}
 #branches path{stroke-width:1.35px;vector-effect:non-scaling-stroke;transition:stroke .24s,filter .28s}
 [data-phase=answer] #branches .lit{stroke:#ffcae4;filter:drop-shadow(0 0 3px #ff4e93);stroke-width:2px}
+[data-phase=answer] #branches.charging .lit{stroke:#adfff7;stroke-dasharray:1;stroke-dashoffset:calc(-1 * var(--signal));filter:drop-shadow(0 0 3px #79fbfd);stroke-width:3px}
+#quiz.test #answers button{rotate:calc(-1.45deg * var(--arch))}
+#quiz.test #question{translate:calc(var(--lean)*.42) calc(var(--lift)*.33)}
 #quiz.test #answers,#quiz.test #listening{height:4.05em;gap:0;grid-template-columns:repeat(var(--choices,3),minmax(0,1fr));place-items:stretch}
 #quiz.test[data-count="1"] :is(#answers,#listening){width:max(39%,12em);max-width:100%;margin-inline:auto}
 #quiz.test #answers,[data-phase=question] #quiz.test #listening{display:grid}
@@ -867,6 +890,11 @@ body.rotated .panel input[type=range]{touch-action:none}
 #chipWings circle{fill:#ffd8ed;stroke:var(--trace);stroke-width:.38}
 #chipWings .spark{opacity:1;stroke:var(--pulse);stroke-dasharray:9 330;stroke-width:2}
 #circuit.linking{z-index:2}
+#chipTraces{display:none}
+#circuit.linking #chipTraces{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff91c94a}
+#chipTraces path{vector-effect:non-scaling-stroke;stroke-width:1px}
+#chipTraces .transit{stroke:#fff1c9;stroke-width:2.2px;stroke-dasharray:.085 2;stroke-linecap:round;filter:drop-shadow(0 0 3px #ff59c3)}
+#chipTraces.outward .transit{stroke:#dbffff;filter:drop-shadow(0 0 4px #70ffff)}
 #circuit.linking:before{opacity:calc(1 - var(--settle));background:radial-gradient(ellipse at 50% 40%,transparent 19%,#1d062349 44%,#220f3494 66%,#150c24db 96%)}
 #circuit.linking:after{opacity:calc(var(--surge)*.4);background:radial-gradient(ellipse at 50% 26%,#fff1f8,transparent 52%,#efa2ffc7)}
 .linking #chipWings{inset:8% 0 19%;opacity:1}
@@ -1164,13 +1192,117 @@ body:not([data-mode=finale]) #epilogue :not(canvas){display:none}
   #skipLine{animation:ui-fade .16s ease-out}
   @keyframes receipt-in{from{opacity:0;transform:translateY(-18%) rotate(-2deg)}}
 }
+/* The existing HUD positions still protect choices, buttons and safe areas. */
+#captionPrefs{border-top:1px solid #c1d0ed20;font-size:14px}
+#captionPrefs summary{color:#f9c4da;cursor:pointer;padding:12px 0;letter-spacing:.05em}
+#captionPrefs[open]{padding:0 1em .35em;background:linear-gradient(110deg,#3d293e73,#162b4052)}
+#captionPrefs:has([value=classic]:checked) #captionFine,
+#captionPrefs:has([value=cinema]:checked) label:has(#captionEmphasis){display:none}
+#recentCount{letter-spacing:.06em;color:#bcbed4;font-size:.8em}
+#recentList button{width:100%;display:grid;grid-template-columns:1fr auto;gap:.33em 1.3em;text-align:left;padding:.85em .5em;border-top:1px solid #c1d0ed20}
+#recentList button:is(:hover,[aria-pressed=true]){color:white;background:#b090df13}
+#recentList small{color:#ffb4d1;letter-spacing:.11em}
+#recentList [data-voice=system] small{color:#91e7fd}
+#recentList [data-voice=doll] small{color:#ffd694}
+#recentList [data-voice=inner] small{color:#e0b6ff}
+#recentList b{grid-area:1/2/3/3;font-size:.86em;font-weight:500;letter-spacing:.08em;color:#b7cada}
+#recentList [aria-pressed=true] b{color:#ffb1d2}
+#recentList button:disabled b{opacity:.42}
+#recentList span[lang=ja]{display:block}
+#recentList span:not(:first-child)>[lang=ja]{color:#d1d4e3;font-size:.9em}
+
+#hud #subtitle:not([data-theme=classic]){
+  --tone:#ffacda;--ink:#1e0b22;--shade:.84;--letter:.052em;
+  line-height:1.48;filter:none
+}
+#hud #subtitle[data-theme=immersive]:has([data-voice=system]){
+  --tone:#8fefff;--ink:#081826;--letter:.067em
+}
+#hud #subtitle[data-theme=immersive]:has([data-voice=doll]){
+  --tone:#ffd694;--ink:#211322;--letter:.08em
+}
+#hud #subtitle[data-theme=immersive]:has([data-voice=inner]){
+  --tone:#e2bbff;--ink:#1c0f2e;--shade:.69;--letter:.085em
+}
+#hud #subtitle[data-theme=immersive][data-stage=lock]:has([data-voice=inner]){--tone:#ffc2ed}
+#hud #subtitle[data-theme=immersive][data-stage=settled]:has([data-voice=inner]){
+  --tone:#ffdfaf;--ink:#1a1427;--letter:.115em;--shade:.8
+}
+#hud #subtitle[data-theme=cinema]{--tone:#fff;--ink:#090912;--letter:.035em;--shade:.62}
+#hud.playing #subtitle:not([data-theme=classic])::before,
+#hud.playing #subtitle:not([data-theme=classic])::after{content:none}
+#hud.playing #subtitle:not([data-theme=classic]) #plate{
+  --veil:color-mix(in srgb,var(--ink) calc(var(--shade)*100%),transparent);
+  color:color-mix(in srgb,white 85%,var(--tone));position:relative;
+  background:linear-gradient(90deg,transparent,var(--veil) 11% 89%,transparent);
+  padding:.32em 1.55em .38em;min-width:min(100%,11em);border:0;border-radius:0;
+  font-weight:600;letter-spacing:var(--letter);box-shadow:none;
+  text-shadow:0 .07em .14em #080515,0 0 .32em #090412,0 0 .65em #0b0517;
+  translate:0 var(--rise);overflow:visible
+}
+#hud.playing #subtitle[data-theme=immersive] #plate[data-voice=inner]{
+  font-weight:500;color:#faf2ff;text-shadow:0 .06em .17em #110521,0 0 .32em #170823,0 0 .65em #bc70e4aa
+}
+#hud #subtitle[data-theme=immersive][data-stage=settled] #plate[data-voice=inner]{
+  color:#fff5e5;text-shadow:0 .05em .2em #1d0d23,0 0 .33em #170823
+}
+#hud.playing #subtitle:not([data-theme=classic]) #plate::before{
+  content:attr(data-source);display:block;position:static;border:0;
+  min-width:0;height:auto;opacity:1;filter:none;color:var(--tone);
+  line-height:1.5;font-size:max(11px,.61em);font-weight:600;letter-spacing:.17em;
+  background:linear-gradient(90deg,transparent 0%,currentColor 25%,transparent 26% 74%,currentColor 75%,transparent) center/100% 1px no-repeat;
+  width:min(100%,15em);margin:0 auto .15em;text-shadow:0 1px 4px #09071b,0 0 .65em var(--tone)
+}
+#hud.playing #subtitle:not([data-theme=classic]) #plate[data-source=""]::before,
+#hud.playing #subtitle[data-theme=cinema] #plate::after{content:none}
+#hud.playing #subtitle[data-theme=immersive] #plate::after{
+  content:"";position:absolute;inset:auto 9% 0;height:1px;opacity:.8;filter:none;
+  transform:scaleX(var(--open));background:linear-gradient(90deg,transparent,var(--tone) 28% 72%,transparent)
+}
+#hud #subtitle[data-theme=immersive] #plate[data-voice=system]::after{
+  background:linear-gradient(90deg,transparent,var(--tone) 12% 16%,transparent 16.5% 17.5%,var(--tone) 18% 82%,transparent 82.5% 83.5%,var(--tone) 84% 88%,transparent)
+}
+#hud #subtitle[data-theme=immersive] #plate[data-voice=inner]::after{
+  inset-inline:23%;opacity:.55;background:linear-gradient(90deg,transparent,var(--tone) 43%,transparent 49% 51%,var(--tone) 57%,transparent)
+}
+#hud #subtitle[data-theme=immersive] #plate[data-voice=doll]::after{
+  transform:scaleX(calc(.15 + var(--spoken,0)*.85));height:2px
+}
+#hud #subtitle:not([data-theme=classic]) #plate b:not(:empty){
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center
+}
+#hud #subtitle:not([data-theme=classic]) #plate b i{
+  grid-area:1/1;display:block;font:inherit;font-size:1em;letter-spacing:inherit;
+  overflow-wrap:anywhere;opacity:0
+}
+#hud #subtitle:not([data-theme=classic]) #plate b i.current{opacity:var(--reveal)}
+#hud #subtitle:not([data-theme=classic]) #plate em{
+  color:var(--tone);font-weight:650;font-style:normal;
+  text-shadow:0 1px 4px #110720,0 0 .52em color-mix(in srgb,var(--tone) calc(62% * var(--shine)),transparent)
+}
+#hud #subtitle:not([data-theme=classic])[data-backdrop=dark] #plate{background:#0b0b19ef;border-radius:.2em}
+#hud #subtitle:not([data-theme=classic])[data-backdrop=none] #plate{background:none}
+#hud #subtitle:not([data-theme=classic])[data-backdrop=fade]{--shade:.88}
+#hud:not(.busy):not(:has(#optics[data-phase=answer]:not([hidden]))) #subtitle:not([data-theme=classic])[data-place=up]{translate:0 -3vmin}
+#hud:not(.busy):not(:has(#optics[data-phase=answer]:not([hidden]))) #subtitle:not([data-theme=classic])[data-place=down]{translate:0 1.7vmin}
+body:not(.wide) #hud.chamber:not(.linked) #subtitle[data-stage=contact]:not([data-theme=classic]){top:auto;bottom:10%}
+.wide #hud.playing #subtitle:not([data-theme=classic]) #plate{padding:.14em .9em .19em;letter-spacing:.032em}
+.wide #hud.playing #subtitle:not([data-theme=classic]){line-height:1.28}
+.wide #hud.playing #subtitle:not([data-theme=classic]) #plate::before{line-height:1.22}
+.wide #hud.linked.chamber:has(#skip:not([hidden])) #subtitle:not([data-theme=classic]){max-width:min(68%,calc(92% - 182px))}
+.wide #hud.linked.chamber:has(#subtitle:not([hidden],[data-theme=classic]) #jaLine:not(:empty)) #quiz.oath #visorPanel{bottom:31%}
+.wide #hud.linked.chamber #subtitle:not([data-theme=classic]) #jaLine:not(:empty){line-height:1.28}
+.wide #hud.linked.chamber #subtitle:not([data-theme=classic]) #plate b i:not(.current){display:none}
+@media(prefers-reduced-motion:reduce){
+  #hud #subtitle[data-theme=immersive] #plate[data-voice=doll]::after{transform:none}
+}
 /* The inner display keeps one focal row even with both scripts enabled. */
 .translation{display:block;font-size:inherit;font-weight:inherit;line-height:inherit}
 .dual>.translation{font-size:.76em;letter-spacing:.03em;line-height:1.42;opacity:.87;font-weight:500}
 #washText{
-  --pink-ink:#ffa6f5;--veil:#55004778;--bloom:#ff48d844;position:absolute;inset:0;overflow:hidden;
-  background:radial-gradient(ellipse 66% 74% at 50% 50%,#4211364a,var(--veil) 78%,#620053c4),
-    linear-gradient(180deg,#3e05396e,#5b054451 53%,#39063280);
+  --pink-ink:#ffa6f5;--veil:#55004750;--bloom:#ff48d844;position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse 66% 74% at 50% 50%,#42113622,var(--veil) 78%,#6200538a),
+    linear-gradient(180deg,#3e053948,#5b054435 53%,#39063261);
   mask-image:linear-gradient(transparent,#000 9% 77%,transparent 91%),
     radial-gradient(ellipse 22% 14% at 0 0,transparent 72%,black 100%),
     radial-gradient(ellipse 33% 15% at 100% 0,transparent 72%,black 100%);
@@ -1206,7 +1338,13 @@ body:not([data-mode=finale]) #epilogue :not(canvas){display:none}
   letter-spacing:.054em;color:color-mix(in srgb,var(--pink-ink),#fff calc(var(--glow)*82%));
   text-shadow:0 .025em .11em #4c093f80,0 0 calc(.18em + var(--glow)*.3em) var(--bloom);
 }
-#washText p span{display:block}
+#washText p span{display:block;translate:calc(var(--depth)*var(--lean)) calc(var(--depth)*var(--lift))}
+#washText p:nth-child(9n+1),#washText p:nth-child(9n+2),#washText p:nth-child(9n+3){
+  text-shadow:0 1px .12em #4c093faa,0 0 .16em var(--pink-ink),0 0 .42em var(--bloom)
+}
+#tunnel i:first-child{translate:calc(-50% + var(--lean)) calc(-50% + var(--lift))}
+#tunnel i:nth-child(2){translate:calc(-50% + var(--lean)*.44) calc(-50% + var(--lift)*.44)}
+#tunnel i:nth-child(3){translate:calc(-50% - var(--lean)*.42) calc(-50% - var(--lift)*.42)}
 #washText:not(.only-zh) p span+span{
   color:#ffdcf7;margin-top:.22em;font:500 max(.52em,11px)/1.2 "Microsoft YaHei UI",sans-serif;letter-spacing:.1em;
   opacity:.86;text-shadow:0 1px 3px #48093e
@@ -1325,6 +1463,75 @@ body:has(#skipLine:not([hidden])) #hud.linked #thoughts>span:first-child{top:16%
 @keyframes vow-in{from{opacity:0;transform:translateY(.36em);letter-spacing:.14em}}
 @keyframes vow-seal{40%{scale:.78}68%{scale:1.19;filter:drop-shadow(0 0 .93em #fff0c8)}}
 
+/* Brushed gate edges meet at the cut. The shipping seal passes overhead. */
+#transfer.gate>i{
+  display:block;position:absolute;z-index:1;inset:0 calc(50% - 1px);
+  background:linear-gradient(to bottom,#325361,transparent var(--seam),#315d70),
+    radial-gradient(ellipse 2px 22vh at 50% var(--seam),#c2ffff,#63edff6e 62%,transparent);
+  opacity:var(--catch);box-shadow:0 0 14px #51edfc80
+}
+#transfer.case::before,#transfer.case::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#0007 2%,transparent 14% 86%,#0007 98%),
+    repeating-linear-gradient(90deg,#d4aab508 0 1px,transparent 1px 13px)
+}
+#transfer.case::after{
+  opacity:var(--catch);
+  background:linear-gradient(0deg,transparent calc(var(--seam) - 14%),#ffe2b525 var(--seam),#eaa67350 calc(var(--seam) + 1px),transparent calc(var(--seam) + 2px))
+}
+/* Keep action targets, visor cues and the required answers available at all times. */
+body[data-mode=playing][data-on-line] :is(#tools,#skipLine,#time,#skip,#reticle){transition:opacity .32s}
+body[data-line-hud] :is(#time,#skip,#skipLine,#reticle),
+body[data-line-hud=quiet] #tools>button:not(#pauseButton),
+body[data-line-hud=clean] :is(#tools,#subtitle,#hint,#glassTag){
+  opacity:0!important;pointer-events:none!important
+}
+body[data-line-hud=clean] #tools button{pointer-events:none}
+body[data-line-hud=quiet] #tools{background:none}
+body[data-line-hud=quiet] #pauseButton{opacity:.48}
+body[data-mode=playing][data-on-line] #tools>button{transition:opacity .32s,background-color .2s,border-color .25s,color .22s,box-shadow .27s,transform .18s}
+@media(prefers-reduced-motion:reduce){
+  body[data-mode=playing][data-on-line] :is(#tools,#skipLine,#time,#skip,#reticle),body[data-mode=playing][data-on-line] #tools>button{transition:none}
+}
+.menuPair,#lineActions,#fileTabs,.fileFilter{display:flex;gap:6px}
+.menuPair button,#lineActions button,#fileTabs button{flex:1;justify-content:center}
+.menuButtons .menuPair button{padding:0 3px;font-size:clamp(12px,1.55vh,15px);letter-spacing:.06em}
+#lineActions button,#files button,.fileFilter input,#quality{
+  min-height:39px;color:#e0ebff;font:500 14px "Microsoft YaHei",sans-serif;background:#13213b;
+  border:1px solid #aacdff3d;border-radius:5px;padding:6px 10px;touch-action:manipulation
+}
+#lineActions button{gap:7px}
+#lineActions kbd{color:#beedef;background:#223952;border:1px solid #7eb7db45;font:12px var(--mono);padding:2px 5px}
+#photoStatus{color:#a7eded;display:block;margin-top:8px}
+#photoStatus:empty{display:none}
+#files button:hover,#lineActions button:hover{border-color:#acf2ff88}
+#files button[aria-pressed=true]{color:#a2ffff;border-color:#76eeec8a;background:#144052}
+#fileNote{min-height:2.9em;margin:15px 0 7px;line-height:1.55}
+#fileSlots article,#fileClips>div{display:flex;align-items:center;gap:8px;border-top:1px solid #a0bef128;padding:13px 0}
+#fileSlots article>div,#fileClips>div>button:first-child{flex:1;min-width:0}
+#fileSlots article>div{display:grid;gap:6px}
+#fileSlots small,#fileClips small{color:#9ddbff;font:12px var(--mono);letter-spacing:.06em}
+#fileSlots strong{font-size:15px;letter-spacing:.05em}
+#fileSlots article span{color:#bdcde0;font-size:12px;line-height:1.6}
+#fileSlots article button:last-child{color:#ffc3d6}
+#fileSlots [data-confirm]{color:#ffadc8;border-color:#ff99c27a}
+.fileFilter input{min-width:0;flex:1;touch-action:auto}
+.panel:has(#files:not([hidden])) .panelTop{position:sticky;top:0;z-index:2;background:#101a2a;box-shadow:0 -16px 0 14px #101a2a}
+#files .fileFilter{position:sticky;top:32px;z-index:1;background:#101a2a;padding:6px 0}
+#fileClips button{line-height:1.55}
+#fileClips>div{padding:8px 0}
+#fileClips>div>button:first-child{display:grid;grid-template-columns:1fr auto;text-align:left;gap:5px;background:none;border-color:transparent}
+#fileClips>div>button:last-child{font-size:20px;color:#ffdaa2}
+#fileClips b{grid-area:1/2/3/3;font-size:12px;font-weight:500;color:#abb9d3}
+#fileClips span span{display:block;color:#aab4cc;font-size:.9em}
+#fileClips [data-voice=inner] small{color:#dcb6ff}
+#fileClips [data-voice=doll] small{color:#ffd694}
+#fileClips [data-voice=guide] small{color:#ffb4d1}
+body.touch #lineActions kbd{display:none}
+@media(max-width:430px){
+  #lineActions button,#files button,.fileFilter input{padding:5px;font-size:13px}
+  #fileSlots article{gap:5px}
+}
 #loading{display:none;z-index:30;isolation:isolate;overflow:hidden;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 43%,#42285f73,transparent 47%),
   radial-gradient(ellipse at 67% 127%,#312652 0%,transparent 45%),
@@ -1359,7 +1566,6 @@ body:has(#skipLine:not([hidden])) #hud.linked #thoughts>span:first-child{top:16%
 #loadText{display:block;max-width:90%;line-height:1.7;min-height:1.7em;color:#d7d0e6;font-size:clamp(12px,1.65vmin,15px);letter-spacing:.17em;text-indent:.17em;text-align:center;margin-top:1.7vmin;overflow-wrap:anywhere}
 #retry{margin-top:1.8vmin;padding:7px 21px;border:1px solid #ffcc9b80;color:#fff0db;letter-spacing:.2em;text-indent:.2em}
 #retry:hover{background:#ffcc9b25}
-#tools #audio.readyToPlay{border-color:#ffb8d698;color:#ffc6da;background:#55213f88}
 @media (max-aspect-ratio:4/5){
   .dawnWings{display:none}
   .dawn{--dial:min(81vw,49vh);--tag:min(52vw,235px)}
@@ -1437,13 +1643,15 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
   body:not(.rotated) #tools .game-update{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap}
 }
 </style>
-<meta name="doll-line-version" content="d9d544cca96f933af7b4">
+<meta name="doll-line-version" content="7bd000df646ad158d31c">
 </head>
 <body data-mode="loading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pulseTint" x1="0" y1="0" x2=".32" y2="1">
+  <stop stop-color="#fff8fc"/><stop offset=".35" stop-color="#ff9fd3"/><stop offset=".65" stop-color="#ffe1f0"/><stop offset="1" stop-color="#ff76cf"/>
+</linearGradient>
+<path id="pulseShape" d="M100 169 C89 158 9 108 9 57 C9 11 63 -6 94 31 Q100 39 106 31 C137 -6 191 11 191 57 C191 108 111 158 100 169Z"/>
 <symbol id="glyph" viewBox="0 0 48 48"><path d="M24 2 44 20 24 46 4 20ZM4 20h40M15 20 24 2l9 18-9 26Zm0 0 9 8 9-8" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round"/><path d="M24 9l5 10-5 5-5-5Z" fill="currentColor"/></symbol>
-<symbol id="soundOn" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
-<symbol id="soundOff" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5ZM16 9l6 6m0-6-6 6"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3.4"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -1551,7 +1759,6 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
 <button id="chip" class="playing" title="隐藏额头纹路" aria-label="额头纹路" aria-pressed="true" hidden><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/><path d="M12 8l4 4-4 4-4-4z"/></svg></button>
 <button id="camera" hidden class="playing" title="切换第一 / 第三人称 (V)" aria-label="切换视角"><svg><use href="#eye"/></svg></button>
 <button id="focus" class="playing" title="近看 (Q)" aria-label="近看" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-<button id="audio" title="静音 (M)" aria-label="静音"><svg><use href="#soundOn"/></svg></button>
 <button id="rotate" hidden title="切换横屏" aria-label="切换横屏"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M18 11v2M6 3h8l-2-2M18 21h-8l2 2"/></svg></button>
 <button id="full" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
 <button id="pauseButton" class="playing" title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
@@ -1574,7 +1781,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
     <button class="primary" id="start">开始体验<svg><use href="#arrow"/></svg></button>
     <button id="resume" hidden>继续上次 <span></span></button>
     <button id="pick">选择工序<span>01 — 14</span></button>
-    <button id="prefs">声音与操作<span>SETUP</span></button>
+    <div class="menuPair"><button id="records">个人档案</button><button id="prefs">声音与操作</button></div>
   </div>
 </main>
 <section id="protocol" aria-labelledby="protocolTitle" hidden>
@@ -1608,6 +1815,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
 <section id="hud" class="playing">
   <div id="circuit" hidden>
     <div id="chipWings" aria-hidden="true"></div>
+    <svg id="chipTraces" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div id="chipPulse" aria-hidden="true"></div>
     <div id="chipSocket" aria-hidden="true"></div>
     <div id="chipStage" role="status"><strong>脑内控制芯片</strong><span></span></div>
@@ -1622,10 +1830,22 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
     <button data-frame="1">头饰</button><button data-frame="2">项圈</button><button data-frame="3">尾饰</button>
   </nav>
   <div id="seatScan" hidden></div>
-  <div id="visorSeal" aria-hidden="true" hidden><i></i><i></i><b></b></div>
+  <div id="visorSeal" aria-hidden="true" hidden>
+    <i></i><i></i><b></b>
+    <div id="visorTest" hidden>
+      <div class="contact left">L<span></span></div>
+      <div class="contact right">R<span></span></div>
+      <div class="scanBeam"></div>
+      <div class="testLabel"><small>V–01</small><strong id="testStatus"></strong></div>
+    </div>
+  </div>
   <div id="visorComplete" role="status" lang="ja" hidden><span>洗脳済</span></div>
   <div id="optics" hidden><i></i>
-    <div id="tunnel" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+    <div id="tunnel" aria-hidden="true" hidden>
+      <i><svg viewBox="0 0 200 180"><use href="#pulseShape"/><use href="#pulseShape"/></svg></i>
+      <i><svg viewBox="0 0 200 180"><use href="#pulseShape"/><use href="#pulseShape"/></svg></i>
+      <i><svg viewBox="0 0 200 180"><use href="#pulseShape"/><use href="#pulseShape"/></svg></i>
+    </div>
     <div id="correction" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div>
     <div id="words" aria-hidden="true" hidden><div id="washText"></div><div id="thoughts"></div></div>
     <div id="echoes" aria-hidden="true" hidden></div>
@@ -1688,24 +1908,60 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
     <div class="panelTop"><span><svg class="logo"><use href="#glyph"/></svg>DOLLIFY &nbsp; / &nbsp; 9574</span><button id="close" title="返回 (Esc)">×</button></div>
     <section id="pauseMenu" hidden>
       <h2>流程暂停</h2><p id="pausedAt"></p>
-      <div class="rows"><button id="goOn" class="primary">继续体验<svg><use href="#arrow"/></svg></button><button id="replay">重玩本工序</button><button id="selectFromPause">选择工序</button><button id="settings">声音与操作</button><button id="home">返回标题</button><button class="game-update" hidden>更新版本<span>保留进度</span></button></div>
+      <div id="lineActions" hidden><button id="openFiles">个人档案</button><button id="cleanView">净屏 <kbd>H</kbd></button><button id="takePhoto">拍照 <kbd>P</kbd></button></div>
+      <small id="photoStatus" role="status"></small>
+      <div class="rows"><button id="goOn" class="primary">继续体验<svg><use href="#arrow"/></svg></button><button id="recentLines">台词回顾<small id="recentCount"></small></button><button id="replay">重玩本工序</button><button id="selectFromPause">选择工序</button><button id="settings">声音与操作</button><button id="home">返回标题</button><button class="game-update" hidden>更新版本<span>保留进度</span></button></div>
+    </section>
+    <section id="files" hidden>
+      <h2>个人档案</h2>
+      <div id="fileTabs" role="group" aria-label="档案类型">
+        <button data-page="saves">进度存档</button><button data-page="looks">造型预设</button><button data-page="library">语音收藏</button>
+      </div>
+      <p id="fileNote" role="status"></p>
+      <div id="fileSlots"></div>
+      <div id="library" hidden>
+        <div class="fileFilter"><input id="voiceSearch" type="search" placeholder="搜索已听过的台词" aria-label="搜索已听过的台词"><button id="starred" aria-pressed="false">仅收藏</button></div>
+        <div id="fileClips"></div>
+      </div>
+    </section>
+    <section id="recall" hidden>
+      <h2>台词回顾</h2>
+      <p id="recallStatus" role="status"></p>
+      <div id="recentList"></div>
     </section>
     <section id="options" hidden>
       <h2>声音与操作</h2>
       <label>配音音量<input id="voiceVolume" type="range" min="0" max="100" value="85"></label>
       <label>音效音量<input id="effectVolume" type="range" min="0" max="100" value="66"></label>
       <label>首页音乐<input id="musicVolume" type="range" min="0" max="100" value="44"></label>
+      <label>静音<input id="mute" type="checkbox"></label>
       <label>中文字幕<input id="captions" type="checkbox" checked></label>
       <label>日文字幕<input id="jaCaptions" type="checkbox"></label>
       <label>倒计时自动操作<input id="autoplay" type="checkbox" checked></label>
       <label>显示跳过按钮<input id="showSkip" type="checkbox"></label>
+      <label>产线工具自动隐藏<input id="autoHide" type="checkbox" checked></label>
+      <label>产线镜头惯性<input id="inertia" type="checkbox" checked></label>
+      <label>产线画质<select id="quality"><option value="auto">自动调节</option><option value="light">流畅</option><option value="sharp">高清</option></select></label>
       <label>字幕大小<select id="captionSize"><option value="compact">紧凑</option><option value="normal">标准</option><option value="large">大字</option></select></label>
+      <details id="captionPrefs">
+        <summary>香氛与目镜字幕</summary>
+        <label>字幕风格<select id="captionTheme"><option value="immersive">沉浸式</option><option value="cinema">电影式</option><option value="classic">经典</option></select></label>
+        <label>显示内心独白<input type="checkbox" id="innerCaptions" checked></label>
+        <div id="captionFine">
+          <label>字幕背景<select id="captionBackdrop"><option value="auto">跟随风格</option><option value="none">无</option><option value="fade">渐隐</option><option value="dark">深色</option></select></label>
+          <label>说话人<select id="speakerNames"><option value="first">首次显示</option><option value="always">始终显示</option><option value="never">隐藏</option></select></label>
+          <label>字幕位置<select id="captionPlace"><option value="auto">自动</option><option value="up">偏高</option><option value="down">偏低</option></select></label>
+          <label>字幕动画<select id="captionMotion"><option value="full">完整</option><option value="soft">轻微</option><option value="off">关闭</option></select></label>
+          <label>关键词强调<input type="checkbox" id="captionEmphasis" checked></label>
+        </div>
+      </details>
       <label>镜头灵敏度<input id="sensitivity" type="range" min="1" max="100" value="50"></label>
       <div class="help">
         <p><b>W A S D</b>大厅移动　 Shift 加速</p>
         <p><b>拖动画面</b>转头　 <span id="viewHelp">佩戴目镜时按 V 预览　 </span>R 回正</p>
         <p><b>Q / 放大镜</b>近看　滚轮缩放　长按放大镜回正</p>
-        <p><b>E / 空格</b>操作　 左右键选择　 上下键调高度</p>
+        <p><b>E / 空格</b>操作　 左右键选择　 上下键切换表情</p>
+        <p><b>H</b>净屏　 <b>P</b>保存画面　 轻点空白处退出净屏</p>
         <p><b>F</b>更改速度　<span id="lineHelp"><b>N</b>跳过一句　</span><span id="skipHelp"><b>G</b>前往下个操作</span></p>
         <p><b>Esc / M</b>暂停 / 静音</p>
       </div>
@@ -1755,7 +2011,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
         <div class="returnMain">
           <div class="returnStatus" lang="ja"><svg aria-hidden="true"><use href="#glyph"/></svg>DOLLIFY <i></i> 星月展示室・閉館</div>
           <h2 id="returnTitle">回收已受理</h2>
-          <p lang="ja">「灯りが消えても……鏡の中のわたしを、覚えていてね。」</p>
+          <p id="returnLine" lang="ja"></p>
           <div class="returnInfo" lang="ja">冷珞 <i></i> <strong id="returnPose"></strong><strong id="returnFace"></strong></div>
         </div>
         <div class="returnStub">
@@ -1768,7 +2024,7 @@ body:not([data-mode=menu]) #tools .game-update{display:none}
     </section>
   </div>
 </aside>
-<script id="packs" type="application/json">[[{"name":"data/540d187e9aca5f017b23.bin","size":3145728,"hash":"540d187e9aca5f017b236238518751c114fe82ffc9e1668e0925240e455d3c48"},{"name":"data/496fd1e706a3bf616b90.bin","size":3145728,"hash":"496fd1e706a3bf616b9005fba3e484999f895b49a16c16f618d1316b7a661c5c"},{"name":"data/3d51524e204cbe4344ed.bin","size":3145728,"hash":"3d51524e204cbe4344ed0e7f3dcf8bda973309b029416b8fd5cc6f257710c5b1"},{"name":"data/1ae81c52b3b2739d6049.bin","size":1020305,"hash":"1ae81c52b3b2739d6049266d82b87241ce8836a7c1902423db4be15e0a2ecb3c"}],[{"name":"data/89b57cc7e7363470dfbe.bin","size":3119587,"hash":"89b57cc7e7363470dfbe422e81751fd71272b1a6b707b5930d2562ef8a24a0f9"}],[{"name":"data/6a75893ef2ae29c0c3a2.bin","size":667275,"hash":"6a75893ef2ae29c0c3a2e3f4cece655f2df1b497edf5ba5d6249c1368ca67f23"}],[{"name":"data/59d364260c23c61cb662.bin","size":452608,"hash":"59d364260c23c61cb66243e341d18c0adb48789f0afe2399e4b19cc1ce1f1be2"}],[{"name":"data/c3c1511af18ef393bd69.bin","size":721369,"hash":"c3c1511af18ef393bd69a13bf6eb7073f84f9be60894e0fd71036c339f8d89a8"}],[{"name":"data/7291587564b257b7c793.bin","size":764557,"hash":"7291587564b257b7c793cd80c075e397c3b395a8e687e67c7e12733b65aa71b1"}],[{"name":"data/393aed459ccdbb3e782c.bin","size":502715,"hash":"393aed459ccdbb3e782cb4235d7776f080586093cc65145ed41487ce9e5cffae"}],[{"name":"data/17ef7ba3de9271ab24d4.bin","size":403465,"hash":"17ef7ba3de9271ab24d44ca9ae4ec1c470352750fac155f066db03f8f0a8a345"}],[{"name":"data/d1fd0f2941f2bbc2bc2e.bin","size":840823,"hash":"d1fd0f2941f2bbc2bc2e84431816d5545c8a06b176d69917a7300959343c5ba4"}],[{"name":"data/13d4ae60f43e639eb06c.bin","size":706694,"hash":"13d4ae60f43e639eb06c161c8d493fe1513387080a6355c0cce72ae262a4070d"}],[{"name":"data/7204520185c2b44d7a9d.bin","size":677350,"hash":"7204520185c2b44d7a9d56df5d93d67e08edd881172e6cf6902f9166fbe00149"}],[{"name":"data/3ad457574a56b73553f8.bin","size":477162,"hash":"3ad457574a56b73553f8e7e9d2ec382e037c785630a7ad3ce0e028fc98c2e56e"}],[{"name":"data/c3a3e53a41be5ac3e668.bin","size":682553,"hash":"c3a3e53a41be5ac3e668f974e52d3214ff165ed6081b12561ab2d165f65ccbd1"}],[{"name":"data/85740bc468fc68f85545.bin","size":562329,"hash":"85740bc468fc68f855459178237aec02f8745a2b4ca5fce62a57372ec399a087"}],[{"name":"data/c9135351fe47e634ff03.bin","size":396571,"hash":"c9135351fe47e634ff03b613e5884208a4411f38dc2e8cf0aee3b5c6d435a6dc"}],[{"name":"data/3e6a605b80366ef7bfb1.bin","size":540207,"hash":"3e6a605b80366ef7bfb1ff6cc27bc71ced2c985772787ad1ffdeb6a40b641186"}],[{"name":"data/53bda1a17a550582cd87.bin","size":596982,"hash":"53bda1a17a550582cd879478350973a98ff8f66729b90b43711cfa59855a5ead"}],[{"name":"data/8658db6f294758923e75.bin","size":813127,"hash":"8658db6f294758923e75ff1605d144531fdbe67766718865a98923af226480ed"}],[{"name":"data/cf65401dd704f4cb5f1f.bin","size":447257,"hash":"cf65401dd704f4cb5f1f2a363bb24592ffc9d9ffc4abd571c91c1b0674665623"}],[{"name":"data/14fe3bc6b7a84a51754c.bin","size":251851,"hash":"14fe3bc6b7a84a51754c370f69e2fb4c6e8f3322322999b8db9ed7c0840ebea5"}],[{"name":"data/1482052bb6bd2206d3ca.bin","size":126005,"hash":"1482052bb6bd2206d3ca817c2aefa3e31405c8da8fb47fbcc115d14974721c45"}],[{"name":"data/c277bbaae18e22cd29da.bin","size":468501,"hash":"c277bbaae18e22cd29da7aeaf2fe89b5ae589de45b25a3c4fe36c820d014cdb5"}],[{"name":"data/19485b806f6e45f9f2e7.bin","size":387231,"hash":"19485b806f6e45f9f2e7422880811eb3d660d9eb709aef75e2945c0c1cac5abc"}],[{"name":"data/be425186709d7db0d70b.bin","size":2214895,"hash":"be425186709d7db0d70bd52454bf0f9d2f80b47933ca2f47be45496ec1e70957"}],[{"name":"data/05fda863df102151bf8d.bin","size":36395,"hash":"05fda863df102151bf8d85f6f347dd75810b61911b4d7dd088d2ef93320e4020"}]]</script>
-<script>(()=>{function v(e){let t={};for(let r of e)r.voices?(t.voices??={},Object.assign(t.voices,r.voices)):Object.assign(t,r);let{headers:n,voiceInfo:o,script:a,actions:i}=t.metadata;delete t.metadata;for(let[r,{skip:s,head:d}]of Object.entries(n))t[r]=btoa(atob(d)+atob(t[r]).slice(s));return t.script=a,t.actions=i,t.voices=Object.fromEntries(Object.entries(o).map(([r,{mime:s,...d}])=>[r,{mime:s,data:t.voices[r].data,...d}])),t}var I=document.getElementById("loading"),E=document.getElementById("loadText"),k=document.getElementById("progress"),R=document.getElementById("loadPercent");function m(e,t){let n=Math.floor(Math.max(0,Math.min(e,100)));k.getAttribute("aria-valuenow")!==String(n)&&(I.style.setProperty("--loaded",n),R.textContent=n+"%",k.setAttribute("aria-valuenow",n)),E.textContent!==t&&(E.textContent=t)}var w=JSON.parse(document.getElementById("packs").textContent),l=w.flat(),x=l.reduce((e,t)=>e+t.size,0),u=document.getElementById("loadText"),b=document.getElementById("retry"),h=document.querySelector('meta[name="doll-line-version"]').content,y=new URL(".",location.href),S=document.querySelectorAll(".game-update"),g=new URL(location.href),T=g.searchParams.get("dl-version");T&&(g.searchParams.delete("dl-version"),history.replaceState(history.state,"",g));async function A(){let e=new AbortController,t=setTimeout(()=>e.abort(),3e3);try{let n=await fetch("version.json?check="+Date.now(),{cache:"no-store",signal:e.signal});if(!n.ok)return;let{version:o}=await n.json();if(/^[a-f0-9]{20}$/.test(o))return o}catch{}finally{clearTimeout(t)}}function L(e){let t=new URL(location.href);t.searchParams.set("dl-version",e),location.replace(t)}function B(){let e=!1,t=Date.now();for(let o of S)o.addEventListener("keydown",a=>{a.key==="Enter"&&a.stopPropagation()});async function n(){if(document.hidden||e||Date.now()-t<15e3)return;e=!0,t=Date.now();let o=await A();if(e=!1,!!o)for(let a of S)a.hidden=o===h,a.onclick=()=>L(o)}document.addEventListener("visibilitychange",n),window.addEventListener("pageshow",n),window.addEventListener("online",n),new MutationObserver(()=>{document.body.dataset.mode!=="playing"&&n()}).observe(document.body,{attributes:!0,attributeFilter:["data-mode"]}),setInterval(n,300*1e3)}var c,f=!1,_=e=>(e/1e6).toFixed(1)+" MB";function P(){let e=l.reduce((o,a)=>o+(a.loaded||0),0),t=l.reduce((o,a)=>o+(a.reused?a.size:0),0),n=e===x?"\u6B63\u5728\u6821\u9A8C\u8D44\u6E90":"\u6B63\u5728\u8F7D\u5165\u8D44\u6E90";m(74*e/x,n+(t?" \xB7 \u5DF2\u590D\u7528 "+_(t):""))}async function j(e,t){if(t.byteLength!==e.size)return!1;if(!window.crypto?.subtle)return!0;let n=new Uint8Array(await crypto.subtle.digest("SHA-256",t));return e.hash===Array.from(n,o=>o.toString(16).padStart(2,"0")).join("")}async function U(){try{if(!window.crypto?.subtle)return;c=await caches.open("doll-line-packs-v1:"+y.pathname),await Promise.all(l.map(async e=>{if(!(e.buffer||e.reload))try{let t=await c.match(e.name);if(!t)return;let n=new Uint8Array(await t.arrayBuffer());await j(e,n)?(e.buffer=n,e.loaded=e.size,e.reused=!0):(e.reload=!0,await c.delete(e.name))}catch{f=!0}}))}catch{f=!0}}async function D(){if(!c||f)return;let e=new Set(l.map(t=>new URL(t.name,y).href));for(let t of await c.keys())t.url.startsWith(y.href+"data/")&&!e.has(t.url)&&await c.delete(t)}async function M(e){for(let t=0;t<3;t++){let n=new AbortController,o,a=()=>{clearTimeout(o),o=setTimeout(()=>n.abort(),45e3)};try{a();let i=await fetch(e.name,{signal:n.signal,cache:t||e.reload?"reload":"force-cache"});if(!i.ok)throw Error("HTTP "+i.status);let r=i.body.getReader(),s=new Uint8Array(e.size);for(e.loaded=0;;){let{done:d,value:p}=await r.read();if(d)break;a(),s.set(p,e.loaded),e.loaded+=p.length,P()}if(clearTimeout(o),e.loaded!==e.size||!await j(e,s))throw Error("Invalid asset "+e.name);if(e.buffer=s,c)try{await c.put(e.name,new Response(s))}catch{f=!0}return}catch(i){if(n.abort(),e.loaded=0,e.reload=!0,t===2)throw i;await new Promise(r=>setTimeout(r,500*(t+1)))}finally{clearTimeout(o)}}}async function O(){let e=l.filter(i=>!i.buffer);async function t(){for(;e.length;)await M(e.shift())}let o=(await Promise.allSettled(Array.from({length:4},t))).find(i=>i.status==="rejected");if(o)throw o.reason;let a=[];for(let i of w)try{let r=new Blob(i.map(s=>s.buffer)).stream().pipeThrough(new DecompressionStream("gzip"));a.push(await new Response(r).json()),m(74+7*a.length/w.length,"\u6B63\u5728\u89E3\u5305\u8D44\u6E90")}catch(r){for(let s of i)delete s.buffer,s.reload=!0,s.reused=!1,s.loaded=0;throw r}return v(a)}function z(){if(!window.launchDollLine)return new Promise((e,t)=>{let n=document.createElement("script");n.src="data/9e6302aad1ca3bbe3b9d.js",n.integrity="sha256-nmMCqtHKO747nSD0fvIaK73COOIx2yGCj5RGDvssezA=",n.onload=e,n.onerror=()=>t(Error("Could not load game script")),document.head.append(n)})}async function q(){if(b.hidden=!0,!("DecompressionStream"in window)){u.textContent="\u8BF7\u4F7F\u7528\u8F83\u65B0\u7248\u672C\u7684 Chrome\u3001Edge \u6216 Safari \u6253\u5F00\u6E38\u620F";return}u.textContent="\u6B63\u5728\u68C0\u67E5\u672C\u5730\u8D44\u6E90";let[e]=await Promise.all([A(),U()]);if(e&&e!==h&&!T){u.textContent="\u6B63\u5728\u6253\u5F00\u65B0\u7248\u672C",L(e);return}P();let[t,n]=await Promise.allSettled([z(),O()]);if(t.status==="rejected")throw t.reason;if(n.status==="rejected")throw n.reason;window.ASSETS=n.value;for(let o of l)delete o.buffer;window.launchDollLine(),B(),e===h&&D().catch(()=>{})}function C(){q().catch(e=>{u.textContent="\u90E8\u5206\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u91CD\u8BD5\u65F6\u53EA\u8865\u8F7D\u7F3A\u5931\u7684\u8D44\u6E90",b.hidden=!1,console.error(e)})}b.onclick=C;C();})();
+<script id="packs" type="application/json">[[{"name":"data/6deab70a9716de54d13f.bin","size":3145728,"hash":"6deab70a9716de54d13fb5a20bcf78662ebefae85bc9e277a0d588e351eb23d7"},{"name":"data/0e885750e05cf3813b4c.bin","size":3145728,"hash":"0e885750e05cf3813b4c868141a52283f848249e21539e8f35614c00844c3879"},{"name":"data/3251557dd91185bf0b9e.bin","size":3145728,"hash":"3251557dd91185bf0b9e7556ea577e7c1847e4949f8a368a96717164999ceeb3"},{"name":"data/456f2ac05a8ef2033fb9.bin","size":1025399,"hash":"456f2ac05a8ef2033fb9645bd21f3c4f60e084deeb2a76374de60dd4d8a56f17"}],[{"name":"data/89b57cc7e7363470dfbe.bin","size":3119587,"hash":"89b57cc7e7363470dfbe422e81751fd71272b1a6b707b5930d2562ef8a24a0f9"}],[{"name":"data/1b43ed482d805323c3d9.bin","size":715455,"hash":"1b43ed482d805323c3d91a5c17ee3ad4f09b401c71333b7472bf4fbaf9ecb22f"}],[{"name":"data/1c95936bf6bb3440f482.bin","size":495614,"hash":"1c95936bf6bb3440f482324f45a6cf2cabc481c70ac25dcc911a8ca13d1984cb"}],[{"name":"data/c3c1511af18ef393bd69.bin","size":721369,"hash":"c3c1511af18ef393bd69a13bf6eb7073f84f9be60894e0fd71036c339f8d89a8"}],[{"name":"data/7291587564b257b7c793.bin","size":764557,"hash":"7291587564b257b7c793cd80c075e397c3b395a8e687e67c7e12733b65aa71b1"}],[{"name":"data/cc872ddebd2ebf6e7784.bin","size":508455,"hash":"cc872ddebd2ebf6e778448f8ad199c8beba5b328d1c14e78abea1b8f45b7696a"}],[{"name":"data/17ef7ba3de9271ab24d4.bin","size":403465,"hash":"17ef7ba3de9271ab24d44ca9ae4ec1c470352750fac155f066db03f8f0a8a345"}],[{"name":"data/d1fd0f2941f2bbc2bc2e.bin","size":840823,"hash":"d1fd0f2941f2bbc2bc2e84431816d5545c8a06b176d69917a7300959343c5ba4"}],[{"name":"data/13d4ae60f43e639eb06c.bin","size":706694,"hash":"13d4ae60f43e639eb06c161c8d493fe1513387080a6355c0cce72ae262a4070d"}],[{"name":"data/afd1d48a298dac506eef.bin","size":721421,"hash":"afd1d48a298dac506eef0893dc9b42b2b75d25bb7148e92cd3a52dd457d438f2"}],[{"name":"data/3ad457574a56b73553f8.bin","size":477162,"hash":"3ad457574a56b73553f8e7e9d2ec382e037c785630a7ad3ce0e028fc98c2e56e"}],[{"name":"data/c3a3e53a41be5ac3e668.bin","size":682553,"hash":"c3a3e53a41be5ac3e668f974e52d3214ff165ed6081b12561ab2d165f65ccbd1"}],[{"name":"data/fe8a6327cdde93b91a28.bin","size":600326,"hash":"fe8a6327cdde93b91a28c25b98c35025d53d2f113fc3356b052e5e8f1cf53a60"}],[{"name":"data/c9135351fe47e634ff03.bin","size":396571,"hash":"c9135351fe47e634ff03b613e5884208a4411f38dc2e8cf0aee3b5c6d435a6dc"}],[{"name":"data/1c9e32caa1902809271b.bin","size":633778,"hash":"1c9e32caa1902809271bd37691e76ee9dae84733cc4245be4e0b5d165211e14c"}],[{"name":"data/491a73e4e38228bcc104.bin","size":627822,"hash":"491a73e4e38228bcc104dc17cbe5dc84c673302d32554f9728c1c53a1a95cc47"}],[{"name":"data/8658db6f294758923e75.bin","size":813127,"hash":"8658db6f294758923e75ff1605d144531fdbe67766718865a98923af226480ed"}],[{"name":"data/cf65401dd704f4cb5f1f.bin","size":447257,"hash":"cf65401dd704f4cb5f1f2a363bb24592ffc9d9ffc4abd571c91c1b0674665623"}],[{"name":"data/14fe3bc6b7a84a51754c.bin","size":251851,"hash":"14fe3bc6b7a84a51754c370f69e2fb4c6e8f3322322999b8db9ed7c0840ebea5"}],[{"name":"data/1482052bb6bd2206d3ca.bin","size":126005,"hash":"1482052bb6bd2206d3ca817c2aefa3e31405c8da8fb47fbcc115d14974721c45"}],[{"name":"data/c277bbaae18e22cd29da.bin","size":468501,"hash":"c277bbaae18e22cd29da7aeaf2fe89b5ae589de45b25a3c4fe36c820d014cdb5"}],[{"name":"data/19485b806f6e45f9f2e7.bin","size":387231,"hash":"19485b806f6e45f9f2e7422880811eb3d660d9eb709aef75e2945c0c1cac5abc"}],[{"name":"data/be425186709d7db0d70b.bin","size":2214895,"hash":"be425186709d7db0d70bd52454bf0f9d2f80b47933ca2f47be45496ec1e70957"}],[{"name":"data/2b81b4020f6fd3bc02ff.bin","size":70176,"hash":"2b81b4020f6fd3bc02ff83066812189608128448d5218c0b989d99c706f6a365"}],[{"name":"data/7b276331bd5b70cf2511.bin","size":39293,"hash":"7b276331bd5b70cf25113e73a13d9027445ef60603fcc5df87de47e9e781f793"}]]</script>
+<script>(()=>{function x(e){let t={};for(let r of e)r.voices?(t.voices??={},Object.assign(t.voices,r.voices)):Object.assign(t,r);let{headers:o,voiceInfo:n,script:a,actions:i}=t.metadata;delete t.metadata;for(let[r,{skip:s,head:d}]of Object.entries(o))t[r]=btoa(atob(d)+atob(t[r]).slice(s));return t.script=a,t.actions=i,t.voices=Object.fromEntries(Object.entries(n).map(([r,{mime:s,...d}])=>[r,{mime:s,data:t.voices[r].data,...d}])),t}var I=document.getElementById("loading"),L=document.getElementById("loadText"),k=document.getElementById("progress"),R=document.getElementById("loadPercent");function u(e,t){let o=Math.floor(Math.max(0,Math.min(e,100)));k.getAttribute("aria-valuenow")!==String(o)&&(I.style.setProperty("--loaded",o),R.textContent=o+"%",k.setAttribute("aria-valuenow",o)),L.textContent!==t&&(L.textContent=t)}var h=JSON.parse(document.getElementById("packs").textContent),l=h.flat(),S=l.reduce((e,t)=>e+t.size,0),f=document.getElementById("loadText"),p=document.getElementById("retry"),m=document.querySelector('meta[name="doll-line-version"]').content,y=new URL(".",location.href),g=document.querySelectorAll(".game-update"),v=location.protocol==="file:",b=new URL(location.href),T=b.searchParams.get("dl-version");T&&!v&&(b.searchParams.delete("dl-version"),history.replaceState(history.state,"",b));async function A(){let e=new AbortController,t=setTimeout(()=>e.abort(),3e3);try{let o=await fetch("version.json?check="+Date.now(),{cache:"no-store",signal:e.signal});if(!o.ok)return;let{version:n}=await o.json();if(/^[a-f0-9]{20}$/.test(n))return n}catch{}finally{clearTimeout(t)}}function P(e){let t=new URL(location.href);t.searchParams.set("dl-version",e),location.replace(t)}function B(){let e=!1,t=Date.now();for(let n of g)n.addEventListener("keydown",a=>{a.key==="Enter"&&a.stopPropagation()});async function o(){if(document.hidden||e||Date.now()-t<15e3)return;e=!0,t=Date.now();let n=await A();if(e=!1,!!n)for(let a of g)a.hidden=n===m,a.onclick=()=>P(n)}document.addEventListener("visibilitychange",o),window.addEventListener("pageshow",o),window.addEventListener("online",o),new MutationObserver(()=>{document.body.dataset.mode!=="playing"&&o()}).observe(document.body,{attributes:!0,attributeFilter:["data-mode"]}),setInterval(o,300*1e3)}var c,w=!1,_=e=>(e/1e6).toFixed(1)+" MB";function j(){let e=l.reduce((n,a)=>n+(a.loaded||0),0),t=l.reduce((n,a)=>n+(a.reused?a.size:0),0),o=e===S?"\u6B63\u5728\u6821\u9A8C\u8D44\u6E90":"\u6B63\u5728\u8F7D\u5165\u8D44\u6E90";u(74*e/S,o+(t?" \xB7 \u5DF2\u590D\u7528 "+_(t):""))}async function C(e,t){if(t.byteLength!==e.size)return!1;if(!window.crypto?.subtle)return!0;let o=new Uint8Array(await crypto.subtle.digest("SHA-256",t));return e.hash===Array.from(o,n=>n.toString(16).padStart(2,"0")).join("")}async function M(){try{if(!window.crypto?.subtle)return;c=await caches.open("doll-line-packs-v1:"+y.pathname),await Promise.all(l.map(async e=>{if(!(e.buffer||e.reload))try{let t=await c.match(e.name);if(!t)return;let o=new Uint8Array(await t.arrayBuffer());await C(e,o)?(e.buffer=o,e.loaded=e.size,e.reused=!0):(e.reload=!0,await c.delete(e.name))}catch{w=!0}}))}catch{w=!0}}async function O(){if(!c||w)return;let e=new Set(l.map(t=>new URL(t.name,y).href));for(let t of await c.keys())t.url.startsWith(y.href+"data/")&&!e.has(t.url)&&await c.delete(t)}async function U(e){for(let t=0;t<3;t++){let o=new AbortController,n,a=()=>{clearTimeout(n),n=setTimeout(()=>o.abort(),45e3)};try{a();let i=await fetch(e.name,{signal:o.signal,cache:t||e.reload?"reload":"force-cache"});if(!i.ok)throw Error("HTTP "+i.status);let r=i.body.getReader(),s=new Uint8Array(e.size);for(e.loaded=0;;){let{done:d,value:E}=await r.read();if(d)break;a(),s.set(E,e.loaded),e.loaded+=E.length,j()}if(clearTimeout(n),e.loaded!==e.size||!await C(e,s))throw Error("Invalid asset "+e.name);if(e.buffer=s,c)try{await c.put(e.name,new Response(s))}catch{w=!0}return}catch(i){if(o.abort(),e.loaded=0,e.reload=!0,t===2)throw i;await new Promise(r=>setTimeout(r,500*(t+1)))}finally{clearTimeout(n)}}}async function z(){let e=l.filter(i=>!i.buffer);async function t(){for(;e.length;)await U(e.shift())}let n=(await Promise.allSettled(Array.from({length:4},t))).find(i=>i.status==="rejected");if(n)throw n.reason;let a=[];for(let i of h)try{let r=new Blob(i.map(s=>s.buffer)).stream().pipeThrough(new DecompressionStream("gzip"));a.push(await new Response(r).json()),u(74+7*a.length/h.length,"\u6B63\u5728\u89E3\u5305\u8D44\u6E90")}catch(r){for(let s of i)delete s.buffer,s.reload=!0,s.reused=!1,s.loaded=0;throw r}return x(a)}function q(){if(!window.launchDollLine)return new Promise((e,t)=>{let o=document.createElement("script");o.src="data/e96e5febdeb43656d3d0.js",o.integrity="sha256-6W5f6960NlbT0E4Y0XQOCCIY7g6OQvChAlbPKmXKJXo=",o.onload=e,o.onerror=()=>t(Error("Could not load game script")),document.head.append(o)})}async function G(){if(u(8,"\u6B63\u5728\u8F7D\u5165\u79BB\u7EBF\u8D44\u6E90"),await new Promise((e,t)=>{let o=document.createElement("script");o.src="data/local-player.js",o.onload=e,o.onerror=()=>t(Error("Missing data/local-player.js")),document.head.append(o)}),window.localDollLine?.version!==m)throw Error("Offline copy does not match this release");document.querySelector('meta[name="doll-line-version"]').remove();for(let e of g)e.remove();window.localDollLine.start(),delete window.localDollLine}async function F(){if(p.hidden=!0,v)return G();if(!("DecompressionStream"in window)){f.textContent="\u8BF7\u4F7F\u7528\u8F83\u65B0\u7248\u672C\u7684 Chrome\u3001Edge \u6216 Safari \u6253\u5F00\u6E38\u620F";return}f.textContent="\u6B63\u5728\u68C0\u67E5\u672C\u5730\u8D44\u6E90";let[e]=await Promise.all([A(),M()]);if(e&&e!==m&&!T){f.textContent="\u6B63\u5728\u6253\u5F00\u65B0\u7248\u672C",P(e);return}j();let[t,o]=await Promise.allSettled([q(),z()]);if(t.status==="rejected")throw t.reason;if(o.status==="rejected")throw o.reason;window.ASSETS=o.value;for(let n of l)delete n.buffer;window.launchDollLine(),B(),e===m&&O().catch(()=>{})}function D(){F().catch(e=>{f.textContent=v?"\u79BB\u7EBF\u8D44\u6E90\u7F3A\u5931\u6216\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u6253\u5F00 DollLine/index.html \u6216\u91CD\u65B0\u751F\u6210\u672C\u5730\u5305":"\u90E8\u5206\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u91CD\u8BD5\u65F6\u53EA\u8865\u8F7D\u7F3A\u5931\u7684\u8D44\u6E90",p.hidden=!1,console.error(e)})}p.onclick=D;D();})();
 </script>
 </body></html>
